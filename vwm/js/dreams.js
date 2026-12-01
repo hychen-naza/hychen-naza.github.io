@@ -85,9 +85,7 @@
       idKey: "variant",
       eyebrow: "Out-of-distribution scene",
       note: `This scene was never demonstrated on the robot, so no real video of it exists.
-             The first column is the real frame the dream starts from — a still, not a clip —
-             and the absence of a real video beside it is a property of the data, not a
-             missing file.`,
+             The first column is a still of the real frame the dream starts from.`,
     },
   ];
 
@@ -601,6 +599,15 @@
     const frame = document.createElement(clickable ? "button" : "div");
     frame.className = "rwd-frame";
     if (isStill) frame.classList.add("rwd-frame--still");
+    // Same watermark as main.js puts on generated tiles: bottom-right, on
+    // every clip the world model produced and on nothing else.
+    if (kind === "dream" && src) {
+      const m = document.createElement("span");
+      m.className = "genmark";
+      m.setAttribute("aria-hidden", "true");
+      m.innerHTML = '<i></i><i></i><i></i><b>Generated</b>';
+      frame.appendChild(m);
+    }
 
     if (!src) {
       frame.classList.add("rwd-frame--missing");
@@ -870,7 +877,13 @@
     if (stale) stale.remove();
     vid.hidden = false;
 
-    title.textContent = `${name} — ${role.eyebrow}`;
+    title.textContent = `${name}: ${role.eyebrow}`;
+    if (kind === "dream") {
+      const chip = document.createElement("span");
+      chip.className = "gen-kind gen-kind--gen lb-genchip";
+      chip.textContent = "Generated";
+      title.appendChild(chip);
+    }
     sub.textContent = role.role;
     legend.innerHTML = `<span class="legend--${role.legend}">${esc(role.eyebrow)} · ${esc(role.role)}</span>`;
 

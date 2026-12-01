@@ -1967,7 +1967,10 @@ button.rw-frame:hover {
 /* The lightbox's still-image pane, used by the pipeline panels. */
 #lb-image {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
   max-height: 78vh;
   object-fit: contain;
   background: #fff;
@@ -4680,7 +4683,10 @@ button.rw-frame:hover {
 /* The lightbox's still-image pane, used by the pipeline panels. */
 #lb-image {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
   max-height: 78vh;
   object-fit: contain;
   background: #fff;
@@ -5439,3 +5445,64 @@ button.rw-frame:hover {
   color: var(--muted);
   text-transform: none;
 }
+
+/* The lightbox holds a <video> and an <img> and shows one at a time. The rules
+   above give both a display value, which beats the UA's [hidden] rule, so state
+   it explicitly or the unused one stays on screen. */
+#lb-video[hidden], #lb-image[hidden] { display: none; }
+
+/* ---------------------------------------------------------------------------
+   "Generated" watermark
+   Every clip the world model produced carries this mark in its bottom-right
+   corner, and nothing recorded does. Three squares in the three domain accents,
+   then the word, on a dark plate so it reads over white sim scenes and dark
+   lab footage alike.
+   --------------------------------------------------------------------------- */
+.genmark {
+  position: absolute;
+  right: 6px; bottom: 6px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 6px 3px 5px;
+  border-radius: 4px;
+  background: rgba(10, 10, 12, .66);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+.genmark i { display: block; width: 5px; height: 5px; border-radius: 1px; }
+.genmark i:nth-child(1) { background: #f08200; }
+.genmark i:nth-child(2) { background: #2a78d6; }
+.genmark i:nth-child(3) { background: #2fa85a; }
+.genmark b { margin-left: 4px; font-weight: 700; }
+.rwd-frame .genmark { right: 8px; bottom: 8px; font-size: 10.5px; padding: 4px 8px 4px 6px; }
+.rwd-frame .genmark i { width: 6px; height: 6px; }
+.genwrap { position: relative; }
+.genwrap video { display: block; }
+
+/* The kind chip in front of each band's eyebrow, and in the lightbox title. */
+.gen-kind {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.gen-kind--data { background: #e6e8ec; color: #30343b; }
+.gen-kind--gen  { background: #f08200; color: #fff; }
+.lb-genchip { margin-left: 10px; font-size: 0.68rem; }
+.genmark--inline { position: static; vertical-align: 1px; margin: 0 2px; }
+.gen-band__eyebrow { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.8rem; }

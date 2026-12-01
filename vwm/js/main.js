@@ -78,7 +78,18 @@
   // single place where "is this allowed to be playing right now" is decided.
   const autoplayers = [];
 
-  function makeTile(src, { label, badge, accent, aspect, realSrc, skeletonSrc } = {}) {
+  // The watermark every model-generated clip carries in its bottom-right
+  // corner, so a reader never has to work out from context whether a video
+  // was recorded or dreamed. Purely visual: the clip's label says it too.
+  function genMark() {
+    const m = document.createElement("span");
+    m.className = "genmark";
+    m.setAttribute("aria-hidden", "true");
+    m.innerHTML = '<i></i><i></i><i></i><b>Generated</b>';
+    return m;
+  }
+
+  function makeTile(src, { label, badge, accent, aspect, realSrc, skeletonSrc, generated } = {}) {
     const fig = document.createElement("figure");
     fig.className = "tile";
     if (accent) fig.style.setProperty("--tile-accent", accent);
@@ -101,6 +112,10 @@
     video.setAttribute("aria-label", label || "world model clip");
     video.addEventListener("error", () => frame.classList.add("tile__frame--missing"));
     frame.appendChild(video);
+    if (generated) {
+      fig.classList.add("tile--generated");
+      frame.appendChild(genMark());
+    }
 
     // Hovering a dream tile expands a panel showing the same episode three
     // ways: the simulator's own render, the skeleton that conditioned the
@@ -140,17 +155,24 @@
           head.className = "tilex__cap";
           head.innerHTML = `<span class="tilex__eyebrow">${escapeHTML(pane.eyebrow)}</span>` +
                            `<span class="tilex__role">${escapeHTML(pane.role)}</span>`;
-          cell.append(v, head);
+          if (pane.kind === "dream") {
+            const wrap = document.createElement("div");
+            wrap.className = "genwrap";
+            wrap.append(v, genMark());
+            cell.append(wrap, head);
+          } else {
+            cell.append(v, head);
+          }
           panel.appendChild(cell);
         }
         const foot = document.createElement("p");
         foot.className = "tilex__foot";
         foot.textContent = label
-          ? `${label} — one episode, the same actions, rendered three ways.`
+          ? `${label}: one episode, the same actions, rendered three ways.`
           : "One episode, the same actions, rendered three ways.";
         if (panes.length === 2) {
           foot.textContent = label
-            ? `${label} — the simulator's render beside the dream of the same actions.`
+            ? `${label}: the simulator's render beside the dream of the same actions.`
             : "The simulator's render beside the dream of the same actions.";
         }
         panel.appendChild(foot);
@@ -291,7 +313,7 @@
   // apparent speed regardless of how many clips it holds.
   const PX_PER_SECOND = 34;
 
-  function buildMarquee(items, { direction = "left", accent, aspect, badge } = {}) {
+  function buildMarquee(items, { direction = "left", accent, aspect, badge, generated } = {}) {
     const wrap = document.createElement("div");
     wrap.className = "marquee";
     wrap.setAttribute("role", "group");
@@ -308,6 +330,7 @@
           aspect,
           realSrc: item.realSrc,
           skeletonSrc: item.skeletonSrc,
+          generated: item.generated ?? generated,
         });
         // The duplicate pass is decorative: the first pass already carries the
         // caption text, so hide the copy from assistive tech.
@@ -415,7 +438,9 @@
         const head = document.createElement("div");
         head.className = "gen-band__head";
         head.innerHTML = `
-          <p class="gen-band__eyebrow">${side === "trained" ? "Trained on" : "Dreams in"}</p>
+          <p class="gen-band__eyebrow">${side === "trained"
+            ? `<span class="gen-kind gen-kind--data">Training data</span> recorded in the simulator, used to train the world model`
+            : `<span class="gen-kind gen-kind--gen">Generated</span> dreamed by the world model, not recorded anywhere`}</p>
           <p class="gen-band__label">${escapeHTML(data.label)}</p>
           ${data.note ? `<p class="gen-band__note">${escapeHTML(data.note)}</p>` : ""}`;
         el.append(head, extra);
@@ -466,11 +491,11 @@
         const b = all.filter((_x, i) => i % 2 === 1);
         for (const half of [a, b]) {
           dreams.appendChild(buildMarquee(half,
-            { direction: "left", accent: "var(--accent)", aspect: "4 / 3" }));
+            { direction: "left", accent: "var(--accent)", aspect: "4 / 3", generated: true }));
         }
       } else {
         dreams.appendChild(buildMarquee(all,
-          { direction: "left", accent: "var(--accent)", aspect: "4 / 3" }));
+          { direction: "left", accent: "var(--accent)", aspect: "4 / 3", generated: true }));
       }
 
       const arrow = document.createElement("div");
@@ -1365,10 +1390,9 @@
     }
 
     const openFull = () => {
-      const panel = panels.get(active);
-      if (!panel) return;
-      openImageLightbox(panel.src, `Pipeline, stage (${active})`,
-        "The full figure is under “Show the full pipeline figure”.", panel.alt);
+      openImageLightbox("assets/pipeline.png", "DreamRehearse pipeline",
+        "(a) skeleton-conditioned world model, (b) rehearse actions in the dream, (c) filter, then distill.",
+        "Full pipeline figure: skeleton-conditioned world model, teachers rehearsing in it, success filter, student distillation.");
     };
     if (zoom) zoom.addEventListener("click", openFull);
     for (const panel of panels.values()) panel.addEventListener("click", openFull);

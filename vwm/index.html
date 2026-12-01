@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Dream Rehearsal — Video World Models Turn Any Source of Action into Robot Demonstrations</title>
+  <title>Dream Rehearsal: Video World Models Turn Any Source of Action into Robot Demonstrations</title>
   <meta name="description" content="DreamRehearse: a skeleton-conditioned video world model turns any teacher, any trajectory, and any scene into robot training demonstrations."/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -47,9 +47,9 @@
     </a>
     <div class="hero__navlinks">
       <a href="#method">Method</a>
-      <a href="#robotwin">RoboTwin</a>
-      <a href="#egobench">EgoBench</a>
-      <a href="#realrobot">Real robot</a>
+      <a href="#realrobot">Real-world dexterous</a>
+      <a href="#robotwin">Bimanual gripper</a>
+      <a href="#egobench">Bimanual dexterous</a>
       <a href="#bibtex">BibTeX</a>
     </div>
   </nav>
@@ -68,10 +68,11 @@
     </h1>
 
     <p class="hero__summary">
-      A skeleton-conditioned video world model becomes a demonstration generator. Any teacher
-      rehearses inside it, a filter keeps only what works, and the surviving dreams train one
-      student policy that beats its teachers, dreams in rooms it never saw, and transfers to real
-      hardware from five real demonstrations.
+      We condition a video world model on rendered robot skeletons and use it to generate
+      demonstrations. Any source of motion can act inside it, a success filter throws away the
+      failed rollouts, and the rest train a student policy. On a real dexterous hand the student
+      reaches 83.3% from five real demonstrations per task. In simulation it beats the teachers
+      that produced its data and works in rooms the world model never saw.
     </p>
 
     <details class="hero__abstract">
@@ -79,7 +80,7 @@
       <p>
         Dexterous manipulation is bottlenecked by demonstrations: every new scene, object set or
         embodiment means teleoperating the robot again. Action-conditioned video world models could
-        supply that data, but existing uses are narrow &mdash; a policy is improved by resampling
+        supply that data, but existing uses are narrow: a policy is improved by resampling
         its own rollouts, the rollouts stay in the scene the model was fit to, and the platform is
         almost always a parallel-jaw gripper. We present <strong>DreamRehearse</strong>, which
         treats such a model as a demonstration generator and lifts all three restrictions.
@@ -128,12 +129,12 @@
       <a class="glass glass--btn" href="#realrobot">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" stroke="none"/></svg>
-        Real-robot videos
+        Real-world results
       </a>
       <a class="glass glass--btn" href="#robotwin">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Dreams
+        Simulation results
       </a>
       <a class="glass glass--btn" href="#bibtex">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
@@ -170,9 +171,9 @@
     </a>
     <nav aria-label="Sections">
       <a href="#method">Method</a>
-      <a href="#robotwin">RoboTwin</a>
-      <a href="#egobench">EgoBench</a>
-      <a href="#realrobot">Real robot</a>
+      <a href="#realrobot">Real-world dexterous</a>
+      <a href="#robotwin">Bimanual gripper</a>
+      <a href="#egobench">Bimanual dexterous</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
   </div>
@@ -189,11 +190,20 @@
      ===================================================================== -->
 <section class="scoreboard" id="glance" aria-labelledby="score-h">
   <div class="container">
-    <h2 class="scoreboard__eyebrow" id="score-h">Every result, one screen</h2>
+    <h2 class="scoreboard__eyebrow" id="score-h">Main results</h2>
     <ol class="scoreboard__row">
+      <li class="score" style="--score-accent:#2fa85a">
+        <a href="#real-results-h">
+          <span class="score__ix">REAL-WORLD DEXTEROUS HAND</span>
+          <span class="score__big">16.7 <span class="score__to">&rarr;</span> 83.3<span class="score__pct">%</span></span>
+          <span class="score__unit">3 tasks, 60 real trials</span>
+          <span class="score__what">Five real demonstrations per task plus dreams. With the real
+            demonstrations alone the policy succeeds in 10 of 60 trials.</span>
+        </a>
+      </li>
       <li class="score" style="--score-accent:#f08200">
         <a href="#robotwin-results">
-          <span class="score__ix">C2</span>
+          <span class="score__ix">BIMANUAL GRIPPER, SIM</span>
           <span class="score__big">1.9 <span class="score__to">&rarr;</span> 70.6<span class="score__pct">%</span></span>
           <span class="score__unit">RoboTwin, 7 tasks</span>
           <span class="score__what">Dreams pooled from five teachers beat the best single
@@ -202,20 +212,10 @@
       </li>
       <li class="score" style="--score-accent:#2a78d6">
         <a href="#egobench-results">
-          <span class="score__ix">C3</span>
+          <span class="score__ix">BIMANUAL DEXTEROUS HANDS, SIM</span>
           <span class="score__big">10.4 <span class="score__to">&rarr;</span> 61.1<span class="score__pct">%</span></span>
-          <span class="score__unit">rooms never trained in</span>
-          <span class="score__what">A bimanual dexterous hand, in three rooms the world model
-            never saw.</span>
-        </a>
-      </li>
-      <li class="score" style="--score-accent:#2fa85a">
-        <a href="#real-results-h">
-          <span class="score__ix">C4</span>
-          <span class="score__big">83.3<span class="score__pct">%</span></span>
-          <span class="score__unit">50 of 60 real trials</span>
-          <span class="score__what">On hardware, from five real demonstrations. The real-only
-            policy manages 10 of 60.</span>
+          <span class="score__unit">EgoBench, rooms never seen in training</span>
+          <span class="score__what">Success in three rooms the world model never saw.</span>
         </a>
       </li>
     </ol>
@@ -227,8 +227,7 @@
   <div class="container">
     <h2 class="section__title reveal">Three steps turn a world model into a demonstration generator</h2>
     <p class="section__kicker reveal">
-      Read down the left. The panel on the right is that step&rsquo;s part of the pipeline figure, and it
-      changes as you go: (a) &rarr; (b) &rarr; (c). Click it to open it full size.
+      The figure on the right follows the step you are reading.
     </p>
 
     <!-- =================================================================
@@ -248,26 +247,26 @@
           <h3><span class="fw-mark" aria-hidden="true">a</span>Skeleton-conditioned world model</h3>
           <p class="step__claim">One world model, every embodiment.</p>
           <p>
-            Raw action vectors are not comparable across robots &mdash; a given coordinate names a different joint on
-            each platform. A rendered skeleton is <em>one format</em> for all of them, and it is
-            <em>spatially grounded</em>: it occupies the same image coordinates as the robot it describes. Prediction
-            becomes a translation from drawn motion into photorealistic appearance, rather than a map from an abstract
-            vector onto an entire image. We LoRA-fine-tune an OSCAR-2B video diffusion transformer, with sparse
-            history frames to keep long rollouts anchored and failure episodes mixed in so the filter has something
-            to reject.
+            Action vectors differ between robots: the same coordinate can mean a different joint on each
+            platform. A rendered skeleton works for every robot, and it sits at the same image coordinates as the
+            robot it describes. The model then only has to turn a drawing of the motion into realistic video,
+            instead of mapping an abstract vector onto a whole image. We LoRA-fine-tune an OSCAR-2B video diffusion
+            transformer. Sparse history frames keep long rollouts anchored, and we mix failure episodes into
+            training so the filter has something to reject.
           </p>
         </article>
 
         <article class="step reveal" id="step-b" data-step="b">
           <img class="step__fig" src="assets/pipeline_b.png" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">b</span>Rehearse actions in the dream</h3>
-          <p class="step__claim">Who dreams is a free variable.</p>
+          <p class="step__claim">Any source of actions can be the teacher.</p>
           <p>
-            Prior work resamples the student policy inside the model &mdash; which requires the policy to already
-            succeed often enough for anything to be kept. We decouple actor from student: a coding agent, a per-task
-            specialist, a generalist VLA, or a trajectory validated in simulation all rehearse inside the world model,
-            even in combination. The dreams happen in rooms, backgrounds and object placements the robot has never
-            entered, so the generated demonstrations cover conditions no recording session did.
+            Prior work resamples the student policy inside the model, which only helps once the policy succeeds
+            often enough for some rollouts to be kept. We separate the actor from the student. A coding agent, a
+            per-task specialist, a generalist VLA or a trajectory validated in simulation can each act inside the
+            world model, alone or together. The dreams can be set in rooms, backgrounds and object placements the
+            robot has never been in, so the generated demonstrations cover conditions that no recording session
+            did.
           </p>
         </article>
 
@@ -276,11 +275,11 @@
           <h3><span class="fw-mark" aria-hidden="true">c</span>Filter, then distill</h3>
           <p class="step__claim">Keep only the dreams that worked.</p>
           <p>
-            Two things can go wrong in a dream: the actions may fail, or the world model may render the outcome
-            incorrectly. Both appear to a scorer as a task that was not completed. Every rollout is scored by
-            Robometer and kept only if its final success exceeds a threshold fit from real episodes. Surviving dreams
-            are consumed exactly like real demonstrations &mdash; no auxiliary loss, no importance weight &mdash; so
-            the pipeline drops into any imitation-learning recipe unchanged.
+            A dream can go wrong in two ways: the actions may fail, or the world model may render the outcome
+            wrong. A scorer sees both as an unfinished task. We score every rollout with Robometer and keep it
+            only if its final success score clears a threshold fit on real episodes. The kept dreams are used
+            exactly like real demonstrations, with no extra loss term or importance weights, so they fit into
+            any imitation-learning recipe as is.
           </p>
         </article>
       </div>
@@ -316,33 +315,232 @@
             <span class="fw-stage__label" data-for="a">(a) one skeleton format, four embodiments</span>
             <span class="fw-stage__label" data-for="b">(b) any teacher rehearses, in rooms it never saw</span>
             <span class="fw-stage__label" data-for="c">(c) keep the successes, distill the student</span>
-            <button class="fw-zoom" type="button" aria-label="Open this panel at full size">
+            <button class="fw-zoom" type="button" aria-label="Open the whole pipeline figure">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"
                    stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>
-              Full size
+              Whole figure
             </button>
           </figcaption>
         </figure>
       </div>
     </div>
 
-    <details class="pipeline-full">
-      <summary>Show the full pipeline figure</summary>
-      <img src="assets/pipeline.png"
-           alt="Full pipeline figure: skeleton-conditioned world model, teachers rehearsing in it, success filter, student distillation."
-           loading="lazy" decoding="async"/>
-    </details>
+  </div>
+</section>
+
+<!-- ===================================================== real robot -->
+<!-- A gradient band rather than a hard edge into the dark section below: a
+     1px seam between a near-white page and a near-black one reads as a
+     rendering fault. Decorative, hence aria-hidden and no content. -->
+<div class="bleed bleed--todark" aria-hidden="true"></div>
+
+<!-- dom--dark: everything in this section is robot video, which reads better on
+     near-black than on white, and it gives the page a light/dark/light rhythm
+     instead of six near-identical white slabs. The modifier remaps the ink and
+     surface variables rather than restyling each card. -->
+<section class="section dom dom--dark" id="realrobot" style="--dom-accent:#4ade80">
+  <div class="container">
+    <h2 class="section__title reveal">
+      <span class="dom__dot" aria-hidden="true"></span>Real-world dexterous manipulation &middot; Tianji 7-DoF arm with a 22-DoF Sharpa hand
+    </h2>
+    <p class="section__kicker reveal">
+      The trajectories come from the simulator and the world model renders them as real camera
+      footage, so the student trains on dreams of its own workspace. We show the dreams first,
+      then the policy running on the robot, then what happens when the scene or the object
+      placement moves out of distribution.
+    </p>
+
+    <!-- The section's own contents, as a rail. Every domain asks the same
+         questions in the same order, so this doubles as a reminder of that
+         shape and as a way to skip to the one you care about. js/main.js marks
+         whichever is in view. -->
+    <nav class="domrail" aria-label="In this section: real robot">
+      <ol>
+      <li><a href="#real-dreams-h">Dreams</a></li>
+      <li><a href="#real-exec-h">Execution</a></li>
+      <li><a href="#real-ood-h">Out of distribution</a></li>
+      <li><a href="#real-results-h">Results</a></li>
+      </ol>
+    </nav>
+
+    <h3 class="dom__sub reveal" id="real-dreams-h">Simulator trajectories, dreamed into the robot’s own camera view</h3>
+    <p class="section__kicker reveal">
+      Pick a task on the left. Each task has four clips. The simulator rollout is the source
+      trajectory, replayed from the real camera's calibrated pose, so the viewpoint is the robot's
+      but the scene is the simulator's. The skeleton is rendered from that trajectory, the dream is
+      what the world model generates from the skeleton, and the last clip is a real recording of
+      the task. Only the dream is generated, and it carries a
+      <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span>
+      mark in its bottom-right corner. Shuffle shows a different recorded episode. The skeleton, dream and real clips play
+      on one shared clock. The simulator rollout has a different length, so it plays on its own
+      and has a dotted edge.
+    </p>
+
+    <ul class="rwd-key" aria-label="What the four cells are">
+      <li class="rwd-key__item rwd-key__item--sim">
+        <span class="rwd-key__swatch" aria-hidden="true"></span>
+        <span class="rwd-key__name">Simulator rollout</span>
+        <span class="rwd-key__role">source trajectory, from a different episode</span>
+      </li>
+      <li class="rwd-key__item rwd-key__item--real">
+        <span class="rwd-key__swatch" aria-hidden="true"></span>
+        <span class="rwd-key__name">Real</span>
+        <span class="rwd-key__role">ground truth, recorded on the robot</span>
+      </li>
+      <li class="rwd-key__item rwd-key__item--skeleton">
+        <span class="rwd-key__swatch" aria-hidden="true"></span>
+        <span class="rwd-key__name">Skeleton</span>
+        <span class="rwd-key__role">model input, rendered from the trajectory</span>
+      </li>
+      <li class="rwd-key__item rwd-key__item--dream">
+        <span class="rwd-key__swatch" aria-hidden="true"></span>
+        <span class="rwd-key__name">Dream</span>
+        <span class="rwd-key__role">model output, the only generated clip</span>
+      </li>
+    </ul>
+
+    <div id="real-dreams" class="rwd-rows">
+      <p class="gallery__loading">Loading real-world dreams&hellip;</p>
+    </div>
+
+    <p class="gallery__note">
+      The <em>conditioned on</em> chip in each row says where the skeleton came from. If it was
+      fitted in simulation, the real clip next to the dream is a different trajectory, and the two
+      should not line up frame for frame. Only when the skeleton comes from the real episode should
+      the dream match the real clip frame for frame.
+    </p>
+
+    <h3 class="dom__sub reveal" id="real-exec-h">The real-only policy fails tasks the dream-trained one completes</h3>
+    <p class="section__kicker reveal">
+      Real-robot rollouts on three tasks. Both policies use the same ACT recipe and the same five real
+      demonstrations. <strong>Ours</strong> also trains on forty demonstrations dreamed by the world
+      model, and <strong>base</strong> does not. Each row plays the two rollouts side by side; click
+      either clip to enlarge it.
+    </p>
+
+    <div id="real-exec" class="rw-rows">
+      <p class="gallery__loading">Loading real-robot rollouts&hellip;</p>
+    </div>
+
+    <p class="gallery__note">
+      A clip's badge is the outcome of that one rollout: success, failure, or <em>unclear</em>
+      where the recording does not settle it. The success rates are in the results below.
+    </p>
+
+    <h3 class="dom__sub reveal" id="real-ood-h">Two shifts the world model was never trained on</h3>
+    <p class="section__kicker reveal">
+      Pick a shift on the left. In the vision shift, the dark lab table is covered with a white
+      cloth and kitchen objects. In the position shift, the block sits well outside the range of
+      placements the demonstrations covered. Neither shift appears in the world model's training
+      data or in any robot demonstration, so there is no real video of either, and the first cell
+      is a still of the real frame the dream starts from. Only one of the two shifts was run on the
+      robot, so the evidence below each dream is different.
+    </p>
+
+    <div id="real-ood-dreams" class="rwd-rows">
+      <p class="gallery__loading">Loading out-of-distribution dreams&hellip;</p>
+    </div>
+
+    <!-- Per-variant evidence, moved by dreams.js into whichever OOD group is on
+         screen so it sits directly under that variant's dream rather than in a
+         block of its own below the selector. Hidden here; the moved copies are
+         inside .rwd-group and show with it. #real-ood stays owned and rendered
+         by main.js wherever it ends up, since it is found by id. -->
+    <div id="real-ood-extras" hidden>
+      <div class="rwd-extra" data-variant="vision">
+        <h4 class="rwd-sub">On the robot, under this shift</h4>
+        <p class="rwd-extra__note">
+          <strong>Ours</strong> trained on dreams of out-of-distribution scenes, so this scene is
+          less new to it than to <strong>base</strong>. Each side shows one rollout, and Shuffle
+          above picks the two sides separately. They are independent trials, so the two clips on
+          screen are not a matched pair. Each badge is the outcome of that single rollout.
+        </p>
+        <div id="real-ood" class="rw-rows">
+          <p class="gallery__loading">Loading out-of-distribution rollouts&hellip;</p>
+        </div>
+      </div>
+
+      <div class="rwd-extra" data-variant="position">
+        <h4 class="rwd-sub">Where the object was put, and how it went</h4>
+        <figure class="resfig resfig--inline">
+          <img src="assets/results/res_position.png" width="1852" height="550" loading="lazy"
+               decoding="async"
+               alt="Two views of the workspace from the robot's camera. Left: green dots mark the nail placements that were demonstrated, inside a small green box, and orange squares mark the much wider spread of placements that were only dreamed. Right: green ticks and red crosses mark the policy's outcome at those dreamed placements."/>
+          <figcaption>
+            Left: the nail placements that were demonstrated (green, inside the box) and the
+            placements that were only dreamed (orange). Right: the policy's outcome at the dreamed
+            placements. We scored this shift but did not record ours and base side by side on
+            video, so it appears as a figure instead of a pair of clips.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="dom__sub reveal" id="real-results-h">16/20, 17/20 and 17/20, from five real demonstrations</h3>
+    <ol class="results">
+      <li class="result reveal" aria-labelledby="c4-title">
+        <div class="result__badge">Real</div>
+        <div class="result__num">
+          <span class="result__big">83.3<span class="result__pct">%</span></span>
+          <span class="result__unit">3 tasks, 20 trials each</span>
+        </div>
+        <div class="result__body">
+          <h3 id="c4-title">Dreams carry simulated trajectories onto real hardware.</h3>
+          <p>
+            We dream simulator trajectories into the real workspace and use them to train a policy for a Tianji
+            arm with a 22-DoF Sharpa hand, along with five real demonstrations per task. Over 20 trials per task,
+            the policy trained on real data alone succeeds 0/20 on Strike Peg, 3/20 on Pour and 7/20 on Use Tongs.
+            With the dreams added it succeeds <strong>16/20, 17/20 and 17/20</strong>. DP3, trained on point
+            clouds in simulation and transferred to the robot, also gets 16/20 on Strike Peg, but only 2/20 on
+            Pour and 0/20 on Use Tongs, even though it scores 64% and 56% on those tasks in the simulator.
+          </p>
+        </div>
+      </li>
+    </ol>
+
+    <!-- Table III of the paper. 20 trials per task per policy; DP3's simulator
+         percentages are in brackets and are a different quantity from its real
+         fractions, which the caption says so nobody reads them as comparable. -->
+    <div class="restable reveal">
+      <table>
+        <caption>
+          Real-robot success over 20 trials per task per policy. DP3 is trained on point clouds in
+          simulation and transferred to the robot. Its simulator success over 50 episodes is in
+          brackets, to show how much it loses on real hardware.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Policy</th>
+            <th scope="col">Strike Peg</th>
+            <th scope="col">Pour</th>
+            <th scope="col">Use Tongs</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">DP3, sim &rarr; real</th>
+            <td>16/20 <span class="restable__paren">(92% sim)</span></td>
+            <td>2/20 <span class="restable__paren">(64% sim)</span></td>
+            <td>0/20 <span class="restable__paren">(56% sim)</span></td></tr>
+          <tr><th scope="row">Student, real only</th>
+            <td>0/20</td><td>3/20</td><td>7/20</td></tr>
+          <tr class="is-ours"><th scope="row">Student, real + dream</th>
+            <td><strong>16/20</strong></td><td><strong>17/20</strong></td><td><strong>17/20</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
 
   </div>
 </section>
 
+<!-- ===================================================== T-Rex -->
+<div class="bleed bleed--tolight" aria-hidden="true"></div>
 <!-- ===================================================== robotwin -->
-<section class="section section--alt dom" id="robotwin" style="--dom-accent:#f08200">
+<section class="section dom" id="robotwin" style="--dom-accent:#f08200">
   <div class="container">
     <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>RoboTwin &middot; ALOHA-AgileX, two parallel-jaw grippers, simulation
+      <span class="dom__dot" aria-hidden="true"></span>Bimanual gripper manipulation &middot; RoboTwin, ALOHA-AgileX with two parallel-jaw grippers (simulation)
     </h2>
-    <p class="section__kicker reveal">Ten tasks in the simulator, clean and randomised scenes. Everything below is the same world model: first its rendering against the simulator's own ground truth, then where it dreams, then what a policy trained on those dreams achieves.</p>
+    <p class="section__kicker reveal">Ten simulated tasks, in clean and randomized scenes. We show where the world model dreams, then how well a policy trained on those dreams does.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -355,8 +553,8 @@
       </ol>
     </nav>
 
-    <h3 class="dom__sub reveal" id="robotwin-generalize">It dreams in scene randomisations no recording session covered</h3>
-    <p class="section__kicker reveal">Top strip: what it saw during training. Bottom strip, drifting: where it dreams.</p>
+    <h3 class="dom__sub reveal" id="robotwin-generalize">The model dreams in scene randomizations that were not in its training data</h3>
+    <p class="section__kicker reveal">Top: simulator recordings the world model was trained on. Bottom: videos the world model generated. Every generated clip on this page has a <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span> mark in its bottom-right corner.</p>
     <div id="rt-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
@@ -364,7 +562,7 @@
     <h3 class="dom__sub reveal" id="robotwin-results">Pooled dreams beat the best single teacher, 70.6% to 63.1%</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c2-title">
-        <div class="result__badge">C2</div>
+        <div class="result__badge">Sim</div>
         <div class="result__num">
           <span class="result__big">70.6<span class="result__pct">%</span></span>
           <span class="result__unit">RoboTwin, 7 tasks</span>
@@ -372,11 +570,11 @@
         <div class="result__body">
           <h3 id="c2-title">Dreams distill a pool of teachers into one student.</h3>
           <p>
-            Dreams pooled from five teachers &mdash; one CaP-X coding agent and four per-task ACT specialists &mdash;
-            lift <code>&pi;<sub>0.5</sub></code> from <strong>1.9%&nbsp;&rarr;&nbsp;70.6%</strong>, above the best
-            single teacher (63.1%) and within 97% of the same model trained on ground-truth simulator rollouts
-            (73.1%). Scaling the dreams gives 64.3% at 0.5k, 68.6% at 1k and 70.6% at 2k: the first doubling buys
-            4.3 points and the second 2.0, so the curve is close to saturating.
+            We pool dreams from five teachers, one CaP-X coding agent and four per-task ACT specialists. Trained
+            on them, <code>&pi;<sub>0.5</sub></code> goes from <strong>1.9% to 70.6%</strong>. That is higher than
+            the best single teacher (63.1%) and about 97% of what the same model reaches when trained on real
+            simulator rollouts (73.1%). With 0.5k, 1k and 2k dreams the student reaches 64.3%, 68.6% and 70.6%.
+            The first doubling adds 4.3 points and the second adds 2.0, so the curve is close to saturating.
           </p>
         </div>
       </li>
@@ -394,19 +592,19 @@
         Grey: the stronger of the two teachers for that task, hatched where the ACT specialist is
         the stronger one. Amber: the student on 0.5k, 1k and 2k dreams. Black line: the same
         student trained on 1k rollouts of those teachers executed in the simulator, which is the
-        ceiling this is measured against.
+        ceiling we compare against.
       </figcaption>
     </figure>
   </div>
 </section>
 
 <!-- ===================================================== egobench -->
-<section class="section dom" id="egobench" style="--dom-accent:#2a78d6">
+<section class="section section--alt dom" id="egobench" style="--dom-accent:#2a78d6">
   <div class="container">
     <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>EgoBench &middot; Unitree H1 with two Inspire hands, Isaac Sim
+      <span class="dom__dot" aria-hidden="true"></span>Bimanual dexterous manipulation &middot; EgoBench, Unitree H1 with two Inspire hands (Isaac Sim)
     </h2>
-    <p class="section__kicker reveal">Six tasks with a bimanual dexterous hand. Same three questions as above, asked of a different embodiment: how faithfully the model renders, where it can dream, and what the dreams buy a policy.</p>
+    <p class="section__kicker reveal">Six tasks with two dexterous hands on a humanoid. As with the grippers, we show where the model dreams and how much the dreams help a policy.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -420,7 +618,7 @@
     </nav>
 
     <h3 class="dom__sub reveal" id="egobench-generalize">Dreams staged in rooms the model never trained in</h3>
-    <p class="section__kicker reveal">Top strip: the one room it trained in. Bottom strip: rooms with tables and backgrounds it never saw.</p>
+    <p class="section__kicker reveal">Top: simulator recordings from the one room the world model trained in. Bottom: videos it generated in rooms with tables and backgrounds it never saw.</p>
     <div id="eb-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
@@ -428,7 +626,7 @@
     <h3 class="dom__sub reveal" id="egobench-results">Out-of-distribution success rises from 10.4% to 61.1%</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c3-title">
-        <div class="result__badge">C3</div>
+        <div class="result__badge">Sim</div>
         <div class="result__num">
           <span class="result__big">10.4<span class="result__pct">%</span> &rarr; 61.1<span class="result__pct">%</span></span>
           <span class="result__unit">out-of-distribution rooms</span>
@@ -436,10 +634,10 @@
         <div class="result__body">
           <h3 id="c3-title">Dreams generalize beyond the recorded scene.</h3>
           <p>
-            With a bimanual Inspire dexterous hand, the real-only student essentially fails in unseen rooms (0% on
-            three of five tasks). Co-training on real demos plus dreams staged in rooms the model never trained in
-            raises OOD success to <strong>61.1%</strong>, above the teacher that generated the dreams. The target
-            room improves too, 64.1%&nbsp;&rarr;&nbsp;83.5%, with no extra real data collected there.
+            Trained on real data alone, the student barely works in unseen rooms (under 1% on three of five
+            tasks). Adding dreams set in rooms the model never trained in raises out-of-distribution success to
+            <strong>61.1%</strong>, higher than the teacher that generated the dreams (49.5%). Success in the
+            target room also rises, from 64.1% to 83.5%, without any extra real data from that room.
           </p>
         </div>
       </li>
@@ -512,230 +710,16 @@
              decoding="async"
              alt="For three EgoBench tasks, lines from target-room to novel-room success for eight ways of using the world model. Filter BC, ours, has the flattest fall; DAgger, PPO, GRPO, residual RL and two augmentations all fall further."/>
         <figcaption>
-          What to spend imagined interaction on. Each line runs from target-room to novel-room
-          success for one way of using the model. Filtered behaviour cloning on dreams falls the
-          least; policy-improvement operators run inside the model and plain augmentation both
-          give up more.
+          Which way of using the world model holds up in new rooms. Each line runs from target-room
+          to novel-room success for one method. Filtered behavior cloning on dreams drops the least.
+          Policy-improvement methods run inside the model (DAgger, PPO, GRPO, residual RL) and plain
+          data augmentation all drop more.
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ===================================================== real robot -->
-<!-- A gradient band rather than a hard edge into the dark section below: a
-     1px seam between a near-white page and a near-black one reads as a
-     rendering fault. Decorative, hence aria-hidden and no content. -->
-<div class="bleed bleed--todark" aria-hidden="true"></div>
-
-<!-- dom--dark: everything in this section is robot video, which reads better on
-     near-black than on white, and it gives the page a light/dark/light rhythm
-     instead of six near-identical white slabs. The modifier remaps the ink and
-     surface variables rather than restyling each card. -->
-<section class="section dom dom--dark" id="realrobot" style="--dom-accent:#4ade80">
-  <div class="container">
-    <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>Real robot &middot; Tianji 7-DoF arm with a 22-DoF Sharpa hand
-    </h2>
-    <p class="section__kicker reveal">
-      Trajectories come from the simulator and the world model supplies the images, so the
-      student trains on dreams of its own workspace. Below: the dreams, then the policy
-      executing on hardware, then what happens when the scene or the object placement moves
-      out of distribution.
-    </p>
-
-    <!-- The section's own contents, as a rail. Every domain asks the same
-         questions in the same order, so this doubles as a reminder of that
-         shape and as a way to skip to the one you care about. js/main.js marks
-         whichever is in view. -->
-    <nav class="domrail" aria-label="In this section: real robot">
-      <ol>
-      <li><a href="#real-dreams-h">Dreams</a></li>
-      <li><a href="#real-exec-h">Execution</a></li>
-      <li><a href="#real-ood-h">Out of distribution</a></li>
-      <li><a href="#real-results-h">Results</a></li>
-      </ol>
-    </nav>
-
-    <h3 class="dom__sub reveal" id="real-dreams-h">Simulator trajectories, dreamed into the robot’s own camera view</h3>
-    <p class="section__kicker reveal">
-      Pick a task on the left. Four clips, read across then down: the
-      <strong>simulator rollout</strong> the trajectory came from &mdash; replayed through the real
-      camera's own calibrated pose, so the viewpoint is the robot's even though the scene is the
-      simulator's &mdash; the <strong>rendered skeleton</strong> drawn from it, the
-      <strong>dream</strong> the world model generates from that skeleton, and the
-      <strong>real recording</strong> of the task on hardware. Shuffle re-rolls which recorded
-      episode is on screen. The skeleton, dream and real clips are the same episode and run off a
-      single clock, so whatever differs between them is the model and not three video players
-      drifting apart; the simulator rollout is a different trajectory of a different length, so it
-      keeps its own position and is marked with a dotted edge.
-    </p>
-
-    <ul class="rwd-key" aria-label="What the four cells are">
-      <li class="rwd-key__item rwd-key__item--sim">
-        <span class="rwd-key__swatch" aria-hidden="true"></span>
-        <span class="rwd-key__name">Simulator rollout</span>
-        <span class="rwd-key__role">source trajectory &mdash; a different episode</span>
-      </li>
-      <li class="rwd-key__item rwd-key__item--real">
-        <span class="rwd-key__swatch" aria-hidden="true"></span>
-        <span class="rwd-key__name">Real</span>
-        <span class="rwd-key__role">ground truth &mdash; recorded on the robot</span>
-      </li>
-      <li class="rwd-key__item rwd-key__item--skeleton">
-        <span class="rwd-key__swatch" aria-hidden="true"></span>
-        <span class="rwd-key__name">Skeleton</span>
-        <span class="rwd-key__role">input &mdash; drawn, not predicted</span>
-      </li>
-      <li class="rwd-key__item rwd-key__item--dream">
-        <span class="rwd-key__swatch" aria-hidden="true"></span>
-        <span class="rwd-key__name">Dream</span>
-        <span class="rwd-key__role">output &mdash; the only generated video here</span>
-      </li>
-    </ul>
-
-    <div id="real-dreams" class="rwd-rows">
-      <p class="gallery__loading">Loading real-world dreams&hellip;</p>
-    </div>
-
-    <p class="gallery__note">
-      Each row's <strong>conditioned on</strong> chip says where its skeleton came from, and that
-      decides what a mismatch means. Where the skeleton was fitted in simulation, the real clip
-      beside the dream is a <em>different</em> trajectory, so the two are not expected to line up
-      frame for frame. Only where the skeleton came from the real episode itself is a
-      frame-for-frame match the right thing to look for.
-    </p>
-
-    <h3 class="dom__sub reveal" id="real-exec-h">The real-only policy fails tasks the dream-trained one completes</h3>
-    <p class="section__kicker reveal">
-      Real-robot rollouts on three tasks. Both policies are the same ACT recipe on the same five real
-      demonstrations; <strong>ours</strong> additionally trains on forty demonstrations dreamed by the
-      world model, <strong>base</strong> does not. Each row plays the two rollouts side by side &mdash;
-      click either clip to enlarge it.
-    </p>
-
-    <div id="real-exec" class="rw-rows">
-      <p class="gallery__loading">Loading real-robot rollouts&hellip;</p>
-    </div>
-
-    <p class="gallery__note">
-      A clip's badge is the outcome of that one rollout: success, failure, or <em>unclear</em>
-      where the recording does not settle it. The success rates are in the results below.
-    </p>
-
-    <h3 class="dom__sub reveal" id="real-ood-h">Two shifts the world model was never trained on</h3>
-    <p class="section__kicker reveal">
-      Pick a shift on the left. A <strong>vision shift</strong> &mdash; the dark lab table draped
-      in a white cloth and littered with kitchen objects &mdash; and a <strong>position
-      shift</strong>, the same task with the block moved well outside the band of placements the
-      demonstrations covered. Neither appears anywhere in the world model's training data, and
-      neither was ever demonstrated on the robot, so there is no real video of either: the first
-      cell is the real frame the dream starts from, a still, and its absence of a clip is a
-      property of the data rather than a missing file. What each shift has underneath its dream
-      differs, because only one of the two was ever run on the hardware.
-    </p>
-
-    <div id="real-ood-dreams" class="rwd-rows">
-      <p class="gallery__loading">Loading out-of-distribution dreams&hellip;</p>
-    </div>
-
-    <!-- Per-variant evidence, moved by dreams.js into whichever OOD group is on
-         screen so it sits directly under that variant's dream rather than in a
-         block of its own below the selector. Hidden here; the moved copies are
-         inside .rwd-group and show with it. #real-ood stays owned and rendered
-         by main.js wherever it ends up, since it is found by id. -->
-    <div id="real-ood-extras" hidden>
-      <div class="rwd-extra" data-variant="vision">
-        <h4 class="rwd-sub">On the robot, under this shift</h4>
-        <p class="rwd-extra__note">
-          <strong>Ours</strong> trained on dreams of out-of-distribution scenes, so this scene is
-          not novel to it the way it is to <strong>base</strong>. One rollout per policy at a time,
-          and <strong>Shuffle</strong> above re-rolls the two sides <em>separately</em>: these are
-          <strong>independent trials, not matched pairs</strong>, so whichever two land on screen
-          together the pairing is arbitrary. Each badge is the outcome of that one rollout, not a
-          rate.
-        </p>
-        <div id="real-ood" class="rw-rows">
-          <p class="gallery__loading">Loading out-of-distribution rollouts&hellip;</p>
-        </div>
-      </div>
-
-      <div class="rwd-extra" data-variant="position">
-        <h4 class="rwd-sub">Where the object was put, and how it went</h4>
-        <figure class="resfig resfig--inline">
-          <img src="assets/results/res_position.png" width="1852" height="550" loading="lazy"
-               decoding="async"
-               alt="Two views of the workspace from the robot's camera. Left: green dots mark the nail placements that were demonstrated, inside a small green box, and orange squares mark the much wider spread of placements that were only dreamed. Right: green ticks and red crosses mark the policy's outcome at those dreamed placements."/>
-          <figcaption>
-            Left: the nail placements that were actually demonstrated (green, inside the box)
-            against the placements that were only ever dreamed (orange). Right: the policy's
-            outcome at those dreamed placements. This shift has dream data and scored outcomes but
-            was never rolled out on the robot as ours-vs-base video, so it is shown here as a
-            figure rather than as a pair of clips.
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <h3 class="dom__sub reveal" id="real-results-h">16/20, 17/20 and 17/20, from five real demonstrations</h3>
-    <ol class="results">
-      <li class="result reveal" aria-labelledby="c4-title">
-        <div class="result__badge">C4</div>
-        <div class="result__num">
-          <span class="result__big">83.3<span class="result__pct">%</span></span>
-          <span class="result__unit">3 tasks, 20 trials each</span>
-        </div>
-        <div class="result__body">
-          <h3 id="c4-title">Dreams carry simulated trajectories onto real hardware.</h3>
-          <p>
-            Simulator trajectories dreamed into real workspace observations train a policy on a Tianji arm with a
-            22-DoF Sharpa hand, from only <strong>five real demonstrations</strong> plus dreams. Over 20 trials per
-            task the real-only policy reaches 0/20 on Strike Peg, 3/20 on Pour and 7/20 on Use Tongs; real&nbsp;+&nbsp;dream
-            reaches <strong>16/20, 17/20 and 17/20</strong>. DP3, trained in simulation on point clouds and
-            transferred, matches ours on Strike Peg (16/20) but collapses on Pour (2/20) and Use Tongs (0/20)
-            despite scoring 64% and 56% on those tasks inside the simulator.
-          </p>
-        </div>
-      </li>
-    </ol>
-
-    <!-- Table III of the paper. 20 trials per task per policy; DP3's simulator
-         percentages are in brackets and are a different quantity from its real
-         fractions, which the caption says so nobody reads them as comparable. -->
-    <div class="restable reveal">
-      <table>
-        <caption>
-          Real-robot success over <strong>20 trials per task per policy</strong>. DP3 is trained in
-          simulation on point clouds and transferred; its simulator success over 50 episodes is in
-          brackets, and is <em>not</em> comparable to the real fractions beside it &mdash; that gap
-          is the point of the row.
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Policy</th>
-            <th scope="col">Strike Peg</th>
-            <th scope="col">Pour</th>
-            <th scope="col">Use Tongs</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">DP3, sim &rarr; real</th>
-            <td>16/20 <span class="restable__paren">(92% sim)</span></td>
-            <td>2/20 <span class="restable__paren">(64% sim)</span></td>
-            <td>0/20 <span class="restable__paren">(56% sim)</span></td></tr>
-          <tr><th scope="row">Student, real only</th>
-            <td>0/20</td><td>3/20</td><td>7/20</td></tr>
-          <tr class="is-ours"><th scope="row">Student, real + dream</th>
-            <td><strong>16/20</strong></td><td><strong>17/20</strong></td><td><strong>17/20</strong></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-  </div>
-</section>
-
-<!-- ===================================================== T-Rex -->
-<div class="bleed bleed--tolight" aria-hidden="true"></div>
 
 <!-- ===================================================== datasets
      REMOVED FROM THE BUILD. The section lives in index.datasets.disabled.html
@@ -744,7 +728,7 @@
      top of that file.
      ===================================================== -->
 <!-- ===================================================== bibtex -->
-<section class="section section--alt" id="bibtex">
+<section class="section" id="bibtex">
   <div class="container container--narrow">
     <h2 class="section__title reveal">Citation</h2>
     <p class="section__kicker reveal">BibTeX will be updated once de-anonymized.</p>
