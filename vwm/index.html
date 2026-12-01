@@ -89,7 +89,7 @@
         baselines. Any source of motion can rehearse inside it: a coding agent, a learned
         specialist, a generalist VLA or a trajectory validated in simulation. A success classifier
         keeps only the rollouts that work. On RoboTwin, pooled dreams lift
-        <code>&pi;<sub>0.5</sub></code> from 1.9% to 68.9%; on a bimanual dexterous hand, dreams in
+        <code>&pi;<sub>0.5</sub></code> from 1.9% to 70.6%; on a bimanual dexterous hand, dreams in
         unseen rooms raise out-of-distribution success from 10.4% to 61.1%; on real hardware,
         simulated trajectories dreamed into real observations reach 83.3% on three dexterous tasks from five
         real demonstrations each.
@@ -465,9 +465,9 @@
         <figure class="resfig resfig--inline">
           <img src="assets/results/res_position.png" width="1852" height="550" loading="lazy"
                decoding="async"
-               alt="Two views of the workspace from the robot's camera. Left: green dots mark the nail placements that were demonstrated, inside a small green box, and orange squares mark the much wider spread of placements that were only dreamed. Right: green ticks and red crosses mark the policy's outcome at those dreamed placements."/>
+               alt="Two views of the workspace from the robot's camera. Left: green dots mark the block placements that were demonstrated, inside a small green box, and orange squares mark the much wider spread of placements that were only dreamed. Right: green ticks and red crosses mark the policy's outcome at those dreamed placements."/>
           <figcaption>
-            Left: the nail placements that were demonstrated (green, inside the box) and the
+            Left: the block placements that were demonstrated (green, inside the box) and the
             placements that were only dreamed (orange). Right: the policy's outcome at the dreamed
             placements. We scored this shift but did not record ours and base side by side on
             video, so it appears as a figure instead of a pair of clips.
@@ -604,7 +604,7 @@
     <h2 class="section__title reveal">
       <span class="dom__dot" aria-hidden="true"></span>Bimanual dexterous manipulation &middot; EgoBench, Unitree H1 with two Inspire hands (Isaac Sim)
     </h2>
-    <p class="section__kicker reveal">Six tasks with two dexterous hands on a humanoid. As with the grippers, we show where the model dreams and how much the dreams help a policy.</p>
+    <p class="section__kicker reveal">Five tasks with two dexterous hands on a humanoid. As with the grippers, we show where the model dreams and how much the dreams help a policy.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -731,14 +731,15 @@
 <section class="section" id="bibtex">
   <div class="container container--narrow">
     <h2 class="section__title reveal">Citation</h2>
-    <p class="section__kicker reveal">BibTeX will be updated once de-anonymized.</p>
     <div class="code">
       <button class="code__copy" type="button" data-copy="#bib" aria-label="Copy BibTeX">Copy</button>
 <pre id="bib">@inproceedings{dreamrehearse2026,
   title     = {Dream Rehearsal: Video World Models Turn Any Source of Action
                into Robot Demonstrations},
-  author    = {Anonymous},
-  booktitle = {Under review},
+  author    = {Chen, Hongyi and Wang, Liquan and Cheng, Shuo and Yan, Qiyang and
+               Ichnowski, Jeffrey and Erickson, Zackory and Bharadhwaj, Homanga and
+               Shafiullah, Nur Muhammad Mahi},
+  booktitle = {CoRL 2026 Workshop TAG},
   year      = {2026}
 }</pre>
     </div>
@@ -749,7 +750,7 @@
 <footer class="footer">
   <div class="container">
     <p>
-      DreamRehearse &middot; project page for an anonymous RA-L 2026 submission.
+      DreamRehearse &middot; project page for the CoRL 2026 Workshop TAG paper.
       Teaser and pipeline figures are rendered from the paper source.
     </p>
   </div>
