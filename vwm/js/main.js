@@ -561,8 +561,9 @@
     try { video.pause(); video.removeAttribute("src"); video.load(); } catch (_e) {}
     // Both panes are reset, not just the one that was open: a stale src left on
     // the hidden one flashes the wrong content the next time it is used.
-    if (image) { image.hidden = true; image.removeAttribute("src"); }
+    if (image) { image.hidden = true; image.style.display = "none"; image.removeAttribute("src"); }
     video.hidden = false;
+    video.style.display = "";
     if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
 
@@ -576,7 +577,9 @@
     lastFocus = document.activeElement;
     try { video.pause(); video.removeAttribute("src"); video.load(); } catch (_e) {}
     video.hidden = true;
+    video.style.display = "none";
     image.hidden = false;
+    image.style.display = "";
     image.src = src;
     image.alt = alt || "";
     const h = document.getElementById("lb-title");
