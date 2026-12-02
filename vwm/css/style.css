@@ -2529,7 +2529,7 @@ button.rw-frame:hover {
 
 .tile__swap {
   position: absolute;
-  left: 6px; bottom: 6px;
+  left: 6px; top: 6px;
   z-index: 2;
   padding: 2px 7px;
   border-radius: 999px;
@@ -5245,7 +5245,7 @@ button.rw-frame:hover {
 
 .tile__swap {
   position: absolute;
-  left: 6px; bottom: 6px;
+  left: 6px; top: 6px;
   z-index: 2;
   padding: 2px 7px;
   border-radius: 999px;
