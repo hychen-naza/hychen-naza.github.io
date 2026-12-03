@@ -2550,8 +2550,8 @@ button.rw-frame:hover {
 .tile:has(.tilex) .tile__frame { cursor: zoom-in; }
 
 @media (hover: none) {
-  /* No pointer: the panel is unreachable, so do not advertise it. */
-  .tile__swap, .tilex { display: none; }
+  /* Touch: a tap opens the panel (see makeTile), so keep the tag visible. */
+  .tile__swap { pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tilex, .tilex--on { transition: opacity .18s ease, visibility 0s; transform: none; }
@@ -5266,8 +5266,8 @@ button.rw-frame:hover {
 .tile:has(.tilex) .tile__frame { cursor: zoom-in; }
 
 @media (hover: none) {
-  /* No pointer: the panel is unreachable, so do not advertise it. */
-  .tile__swap, .tilex { display: none; }
+  /* Touch: a tap opens the panel (see makeTile), so keep the tag visible. */
+  .tile__swap { pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tilex, .tilex--on { transition: opacity .18s ease, visibility 0s; transform: none; }
@@ -5569,3 +5569,16 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
 .rt-group.is-dim .rt-bar, .rt-group.is-dim .rt-real, .rt-group.is-dim .rt-label { opacity: .3; }
 .rt-label { font: 700 12.5px var(--sans); fill: #D4760F; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
 .rt-avg { font-weight: 700; fill: var(--ink); }
+
+/* Touch compare panel: centred, panes stacked so each is big enough to see. */
+.tilex.tilex--touch {
+  width: min(94vw, 560px);
+  max-height: 92vh; overflow-y: auto;
+  pointer-events: auto;
+}
+@media (max-width: 640px) {
+  .tilex.tilex--touch { grid-template-columns: minmax(0, 1fr); }
+  .tilex.tilex--touch { width: min(80vw, 22vh * 4 / 3 + 20px); gap: 4px; padding: 8px 8px 2px; }
+  .tilex.tilex--touch .tilex__cap { padding: 3px 2px 4px; }
+  .tilex.tilex--touch .tilex__cell video { min-height: 0; }
+}

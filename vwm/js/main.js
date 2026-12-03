@@ -131,7 +131,9 @@
     if (realSrc || skeletonSrc) {
       const tag = document.createElement("span");
       tag.className = "tile__swap";
-      tag.textContent = skeletonSrc ? "hover: compare 3" : "hover: compare";
+      const TOUCH = !!(window.matchMedia && window.matchMedia("(hover: none)").matches);
+      tag.textContent = TOUCH ? (skeletonSrc ? "tap: compare 3" : "tap: compare")
+                              : (skeletonSrc ? "hover: compare 3" : "hover: compare");
       frame.appendChild(tag);
 
       const panes = [
@@ -191,6 +193,14 @@
       // horizontally so a tile at either end of the strip does not open a
       // panel off screen.
       const place = () => {
+        if (panel && panel.classList.contains("tilex--touch")) {
+          // Touch: the strip keeps scrolling under a finger, so centre the panel
+          // in the viewport instead of pinning it to a moving tile.
+          const pw = panel.offsetWidth || 360, ph = panel.offsetHeight || 500;
+          panel.style.left = `${Math.round(Math.max(8, (window.innerWidth - pw) / 2))}px`;
+          panel.style.top = `${Math.round(Math.max(8, (window.innerHeight - ph) / 2))}px`;
+          return;
+        }
         const r = frame.getBoundingClientRect();
         const pw = panel.offsetWidth || 900;
         const ph = panel.offsetHeight || 300;
@@ -254,12 +264,31 @@
           try { v.pause(); } catch (_e) {}
         }
       };
-      fig.addEventListener("pointerenter", open);
-      fig.addEventListener("pointerleave", close);
+      // Mouse: hover opens. Touch has no hover, so a tap toggles the panel and a
+      // tap anywhere else closes it.
+      let isOpen = false;
+      const openTouch = () => {
+        if (!panel) build();
+        panel.classList.add("tilex--touch");
+        open(); isOpen = true;
+        setTimeout(() => document.addEventListener("pointerdown", outside, true), 0);
+      };
+      const closeTouch = () => {
+        close(); isOpen = false;
+        document.removeEventListener("pointerdown", outside, true);
+      };
+      const outside = e => { if (!fig.contains(e.target) && !(panel && panel.contains(e.target))) closeTouch(); };
+      fig.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(); });
+      fig.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") close(); });
+      fig.addEventListener("click", e => {
+        if (!TOUCH && e.pointerType !== "touch") return;
+        e.preventDefault();
+        if (isOpen) closeTouch(); else openTouch();
+      });
       // keyboard parity, and Escape to dismiss
       fig.tabIndex = 0;
-      fig.addEventListener("focus", open);
-      fig.addEventListener("blur", close);
+      fig.addEventListener("focus", () => { if (!TOUCH) open(); });
+      fig.addEventListener("blur", () => { if (!TOUCH) close(); });
       fig.addEventListener("keydown", e => { if (e.key === "Escape") { close(); fig.blur(); } });
     }
 
