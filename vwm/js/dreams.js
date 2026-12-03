@@ -83,9 +83,8 @@
     {
       key: "ood",
       idKey: "variant",
-      eyebrow: "Out-of-distribution scene",
-      note: `This scene was never demonstrated on the robot, so no real video of it exists.
-             The first column is a still of the real frame the dream starts from.`,
+      eyebrow: "Out of distribution",
+      note: "",
     },
   ];
 
@@ -410,7 +409,7 @@
       <h3 class="rwd-group__title" id="${g.titleId}">${esc(g.name)}</h3>
       ${entry.caption ? `<p class="rwd-group__caption">${esc(entry.caption)}</p>` : ""}
       ${block.note ? `<p class="rwd-group__note">${esc(squash(block.note))}</p>` : ""}
-      ${caveat.group ? `<p class="rwd-group__note">${esc(squash(caveat.group))}</p>` : ""}`;
+      ${caveat.group && block.key !== "ood" ? `<p class="rwd-group__note">${esc(squash(caveat.group))}</p>` : ""}`;
     group.appendChild(hdr);
     return group;
   }
@@ -482,16 +481,14 @@
     if (/\bsim/.test(s)) {
       return {
         kind: "sim",
-        group: `Fitted in simulation, so the real clip is a different trajectory and is not
-                expected to match frame for frame.`,
+        group: "Skeleton from simulation, so the real clip is a different trajectory.",
         cell: "Different trajectory from the dream's conditioning.",
       };
     }
     if (/\breal/.test(s)) {
       return {
         kind: "real",
-        group: `Taken from the real episode beside it, so the dream and the real video should
-                track each other frame for frame.`,
+        group: "Skeleton from the real episode, so dream and real should match.",
         cell: "Same trajectory that conditioned the dream.",
       };
     }

@@ -73,8 +73,8 @@
  "robustness": [
   {
    "variant": "vision",
-   "label": "Tablecloth and clutter",
-   "caption": "The same hammer-the-button task, but staged on a white tablecloth and surrounded by kitchen clutter (a pan, stacked cups, plates, bread and utensils) in a rearranged layout.",
+   "label": "Vision OOD",
+   "caption": "Hammer task on a white cloth with unseen kitchen objects.",
    "ours_clips": [
     {
      "src": "videos/realworld/ood_vision_ours_1.mp4",

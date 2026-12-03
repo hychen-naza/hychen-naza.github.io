@@ -154,8 +154,8 @@
  "ood": [
   {
    "variant": "vision",
-   "label": "Tablecloth and clutter",
-   "caption": "The same hammer task, but the dark lab table is draped in a white cloth and littered with kitchen objects that do not appear in the recorded scenes.",
+   "label": "Vision OOD",
+   "caption": "Hammer task on a white cloth with unseen kitchen objects.",
    "conditioning": "sim skeleton (held-out sim demo)",
    "episodes": [
     {
@@ -206,8 +206,8 @@
   },
   {
    "variant": "position",
-   "label": "Shifted object placement",
-   "caption": "The same hammer task with the block moved well outside the band of positions the five real demonstrations covered.",
+   "label": "Object position OOD",
+   "caption": "Hammer task with the block far outside the demonstrated positions.",
    "conditioning": "sim skeleton (held-out sim demo)",
    "episodes": [
     {

@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=20261202c"/>
-  <link rel="stylesheet" href="css/dreams.css?v=20261202c"/>
-  <link rel="stylesheet" href="css/sim.css?v=20261202c"/>
+  <link rel="stylesheet" href="css/style.css?v=20261202d"/>
+  <link rel="stylesheet" href="css/dreams.css?v=20261202d"/>
+  <link rel="stylesheet" href="css/sim.css?v=20261202d"/>
   <!-- Authors: ANONYMOUS. When the paper is de-anonymized, uncomment and fill in:
        <meta name="author" content="..."/>
   -->
@@ -398,18 +398,14 @@
     </div>
 
     <p class="gallery__note">
-      A clip's badge is the outcome of that one rollout: success, failure, or <em>unclear</em>
-      where the recording does not settle it. The success rates are in the results below.
+      Each badge is the outcome of that single rollout.
     </p>
 
-    <h3 class="dom__sub reveal" id="real-ood-h">Two shifts the world model was never trained on</h3>
+    <h3 class="dom__sub reveal" id="real-ood-h">Out-of-distribution: vision and object position</h3>
     <p class="section__kicker reveal">
-      Pick a shift on the left. In the vision shift, the dark lab table is covered with a white
-      cloth and kitchen objects. In the position shift, the block sits well outside the range of
-      placements the demonstrations covered. Neither shift appears in the world model's training
-      data or in any robot demonstration, so there is no real video of either, and the first cell
-      is a still of the real frame the dream starts from. Only one of the two shifts was run on the
-      robot, so the evidence below each dream is different.
+      <strong>Vision OOD:</strong> a white cloth and kitchen objects replace the dark lab table.
+      <strong>Object position OOD:</strong> the block is placed far outside the demonstrated range.
+      Neither appears in any training data, so the first cell is the real starting frame.
     </p>
 
     <div id="real-ood-dreams" class="rwd-rows">
@@ -423,12 +419,10 @@
          by main.js wherever it ends up, since it is found by id. -->
     <div id="real-ood-extras" hidden>
       <div class="rwd-extra" data-variant="vision">
-        <h4 class="rwd-sub">On the robot, under this shift</h4>
+        <h4 class="rwd-sub">Real-robot rollouts under vision OOD</h4>
         <p class="rwd-extra__note">
-          <strong>Ours</strong> trained on dreams of out-of-distribution scenes, so this scene is
-          less new to it than to <strong>base</strong>. Each side shows one rollout, and Shuffle
-          above picks the two sides separately. They are independent trials, so the two clips on
-          screen are not a matched pair. Each badge is the outcome of that single rollout.
+          <strong>Ours</strong> trained on dreams of this scene; <strong>base</strong> did not.
+          The two clips are independent trials, not a matched pair.
         </p>
         <div id="real-ood" class="rw-rows">
           <p class="gallery__loading">Loading out-of-distribution rollouts&hellip;</p>
@@ -436,16 +430,14 @@
       </div>
 
       <div class="rwd-extra" data-variant="position">
-        <h4 class="rwd-sub">Where the object was put, and how it went</h4>
+        <h4 class="rwd-sub">Object positions and outcomes</h4>
         <figure class="resfig resfig--inline">
           <img src="assets/results/res_position.png" width="1852" height="550" loading="lazy"
                decoding="async"
                alt="Two views of the workspace from the robot's camera. Left: green dots mark the block placements that were demonstrated, inside a small green box, and orange squares mark the much wider spread of placements that were only dreamed. Right: green ticks and red crosses mark the policy's outcome at those dreamed placements."/>
           <figcaption>
-            Left: the block placements that were demonstrated (green, inside the box) and the
-            placements that were only dreamed (orange). Right: the policy's outcome at the dreamed
-            placements. We scored this shift but did not record ours and base side by side on
-            video, so it appears as a figure instead of a pair of clips.
+            Left: demonstrated placements (green box) and dreamed-only placements (orange).
+            Right: policy outcomes at the dreamed placements.
           </figcaption>
         </figure>
       </div>
@@ -462,12 +454,9 @@
         <div class="result__body">
           <h3 id="c4-title">Dreams carry simulated trajectories onto real hardware.</h3>
           <p>
-            We dream simulator trajectories into the real workspace and use them to train a policy for a Tianji
-            arm with a 22-DoF Sharpa hand, along with five real demonstrations per task. Over 20 trials per task,
-            the policy trained on real data alone succeeds 0/20 on Strike Peg, 3/20 on Pour and 7/20 on Use Tongs.
-            With the dreams added it succeeds <strong>16/20, 17/20 and 17/20</strong>. DP3, trained on point
-            clouds in simulation and transferred to the robot, also gets 16/20 on Strike Peg, but only 2/20 on
-            Pour and 0/20 on Use Tongs, even though it scores 64% and 56% on those tasks in the simulator.
+            Both policies are ACT with five real demonstrations per task; ours adds dreamed ones.
+            Real only: 0/20 Strike Peg, 3/20 Pour, 7/20 Use Tongs. Real + dream:
+            <strong>16/20, 17/20 and 17/20</strong>. DP3 transferred from simulation gets 16/20, 2/20 and 0/20.
           </p>
         </div>
       </li>
@@ -479,9 +468,7 @@
     <div class="restable reveal">
       <table>
         <caption>
-          Real-robot success over 20 trials per task per policy. DP3 is trained on point clouds in
-          simulation and transferred to the robot. Its simulator success over 50 episodes is in
-          brackets, to show how much it loses on real hardware.
+          Real-robot success, 20 trials per task. Brackets: DP3's simulator success.
         </caption>
         <thead>
           <tr>
@@ -515,7 +502,7 @@
     <h2 class="section__title reveal">
       <span class="dom__dot" aria-hidden="true"></span>Bimanual gripper manipulation &middot; RoboTwin, ALOHA-AgileX with two parallel-jaw grippers (simulation)
     </h2>
-    <p class="section__kicker reveal">Ten simulated tasks, in clean and randomized scenes. We show where the world model dreams, then how well a policy trained on those dreams does.</p>
+    <p class="section__kicker reveal">Simulated bimanual tasks in clean and randomized scenes.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -545,11 +532,10 @@
         <div class="result__body">
           <h3 id="c2-title">Dreams distill a pool of teachers into one student.</h3>
           <p>
-            We pool dreams from five teachers, one CaP-X coding agent and four per-task ACT specialists. Trained
-            on them, <code>&pi;<sub>0.5</sub></code> goes from <strong>1.9% to 70.6%</strong>. That is higher than
-            the best single teacher (63.1%) and about 97% of what the same model reaches when trained on real
-            simulator rollouts (73.1%). With 0.5k, 1k and 2k dreams the student reaches 64.3%, 68.6% and 70.6%.
-            The first doubling adds 4.3 points and the second adds 2.0, so the curve is close to saturating.
+            Dreams pooled from five teachers (a CaP-X coding agent and four ACT specialists) lift
+            <code>&pi;<sub>0.5</sub></code> from <strong>1.9% to 70.6%</strong>, above the best teacher
+            (63.1%) and close to training on simulator rollouts (73.1%). 0.5k, 1k and 2k dreams give
+            64.3%, 68.6% and 70.6%.
           </p>
         </div>
       </li>
@@ -563,11 +549,9 @@
            decoding="async"
            alt="Per-task success rate on seven RoboTwin tasks. Grey bars are the stronger teacher per task, amber bars are the student trained on 0.5k, 1k and 2k dreams, and a black line marks the student trained on 1k real simulator rollouts. The student trained on 2k dreams reaches 70.6% on average, above the teachers."/>
       <figcaption>
-        Success rate (%) per task, averaged over a clean and a randomized scene, 50 episodes each.
-        Grey: the stronger of the two teachers for that task, hatched where the ACT specialist is
-        the stronger one. Amber: the student on 0.5k, 1k and 2k dreams. Black line: the same
-        student trained on 1k rollouts of those teachers executed in the simulator, which is the
-        ceiling we compare against.
+        Success (%) per task, clean and randomized scenes, 50 episodes each. Grey: stronger teacher
+        (hatched: ACT specialist). Amber: student on 0.5k/1k/2k dreams. Black line: student on 1k
+        simulator rollouts.
       </figcaption>
     </figure>
   </div>
@@ -579,7 +563,7 @@
     <h2 class="section__title reveal">
       <span class="dom__dot" aria-hidden="true"></span>Bimanual dexterous manipulation &middot; EgoBench, Unitree H1 with two Inspire hands (Isaac Sim)
     </h2>
-    <p class="section__kicker reveal">Five tasks with two dexterous hands on a humanoid. As with the grippers, we show where the model dreams and how much the dreams help a policy.</p>
+    <p class="section__kicker reveal">Five tasks with two dexterous hands on a humanoid.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -609,10 +593,9 @@
         <div class="result__body">
           <h3 id="c3-title">Dreams generalize beyond the recorded scene.</h3>
           <p>
-            Trained on real data alone, the student barely works in unseen rooms (under 1% on three of five
-            tasks). Adding dreams set in rooms the model never trained in raises out-of-distribution success to
-            <strong>61.1%</strong>, higher than the teacher that generated the dreams (49.5%). Success in the
-            target room also rises, from 64.1% to 83.5%, without any extra real data from that room.
+            Real only, the student nearly fails in unseen rooms (under 1% on three of five tasks).
+            Adding dreams set in those rooms raises OOD success to <strong>61.1%</strong>, above the
+            teacher (49.5%). In-distribution success also rises, from 64.1% to 83.5%.
           </p>
         </div>
       </li>
@@ -745,8 +728,8 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261202c"></script>
-<script src="js/dreams.js?v=20261202c"></script>
-<script src="js/sim.js?v=20261202c"></script>
+<script src="js/main.js?v=20261202d"></script>
+<script src="js/dreams.js?v=20261202d"></script>
+<script src="js/sim.js?v=20261202d"></script>
 </body>
 </html>
