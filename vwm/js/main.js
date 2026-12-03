@@ -138,13 +138,15 @@
 
       const panes = [
         { src: src, eyebrow: "Dream", role: "generated", kind: "dream" },
-        { src: skeletonSrc, eyebrow: "Skeleton", role: "conditioning input", kind: "skel" },
         { src: realSrc, eyebrow: "Ground truth", role: "simulator render", kind: "gt" },
+        { src: skeletonSrc, eyebrow: "Skeleton", role: "conditioning input", kind: "skel" },
       ].filter(x => x.src);
 
       const build = () => {
         panel = document.createElement("div");
-        panel.className = "tilex";
+        // Three panes: the dream large on the left, ground truth over skeleton
+        // on the right (see .tilex--split).
+        panel.className = panes.length === 3 ? "tilex tilex--split" : "tilex";
         panel.style.setProperty("--tilex-cols", String(panes.length));
         for (const pane of panes) {
           const cell = document.createElement("figure");

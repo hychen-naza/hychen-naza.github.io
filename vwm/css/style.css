@@ -5600,3 +5600,35 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
   .hero__media { left: 0; width: 100%; }
   .hero__media img, .hero__media video { object-position: 50% 30%; }
 }
+
+/* Compare panel, three panes: dream large on the left, ground truth (top) and
+   skeleton (bottom) stacked on the right. 2:1 columns so the dream keeps the
+   same 4:3 shape as the two small panes. */
+.tilex.tilex--split {
+  width: min(96vw, 62rem);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-items: stretch;
+}
+.tilex--split .tilex__cell--dream {
+  grid-column: 1; grid-row: 1 / span 2;
+  display: flex; flex-direction: column;
+}
+.tilex--split .tilex__cell--gt   { grid-column: 2; grid-row: 1; }
+.tilex--split .tilex__cell--skel { grid-column: 2; grid-row: 2; }
+.tilex--split .tilex__cell--dream .genwrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.tilex--split .tilex__cell--dream video {
+  min-height: 0; height: 100%; aspect-ratio: auto; object-fit: cover;
+}
+.tilex--split .tilex__cell--gt video,
+.tilex--split .tilex__cell--skel video { min-height: 0; }
+.tilex--split .tilex__foot { grid-row: 3; }
+/* Phone: one column, dream first, no row spanning. */
+@media (max-width: 640px) {
+  .tilex.tilex--split.tilex--touch { grid-template-columns: minmax(0, 1fr); }
+  .tilex--split.tilex--touch .tilex__cell--dream,
+  .tilex--split.tilex--touch .tilex__cell--gt,
+  .tilex--split.tilex--touch .tilex__cell--skel { grid-column: 1; grid-row: auto; }
+  .tilex--split.tilex--touch .tilex__cell--dream video { aspect-ratio: 4 / 3; height: auto; }
+  .tilex--split.tilex--touch .tilex__foot { grid-row: auto; }
+}
