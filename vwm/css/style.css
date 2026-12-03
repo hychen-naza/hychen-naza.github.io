@@ -5506,3 +5506,5 @@ button.rw-frame:hover {
 .lb-genchip { margin-left: 10px; font-size: 0.68rem; }
 .genmark--inline { position: static; vertical-align: 1px; margin: 0 2px; }
 .gen-band__eyebrow { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.8rem; }
+/* Method heading: one line on desktop, wraps naturally on narrow screens. */
+#method .section__title { max-width: none; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
