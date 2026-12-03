@@ -5582,3 +5582,21 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
   .tilex.tilex--touch .tilex__cap { padding: 3px 2px 4px; }
   .tilex.tilex--touch .tilex__cell video { min-height: 0; }
 }
+
+/* Hero video: always show the whole frame (no crop, no stretch) at any window
+   size. It sits in the right part of the hero, scaled to fit, with the left
+   edge faded so the text column stays readable. */
+.hero__media {
+  transform: none;
+  left: auto; right: 0;
+  width: min(100%, max(58%, 100% - 560px));
+}
+.hero__media img,
+.hero__media video {
+  object-fit: contain;
+  object-position: 100% 50%;
+}
+@media (max-width: 720px) {
+  .hero__media { left: 0; width: 100%; }
+  .hero__media img, .hero__media video { object-position: 50% 30%; }
+}
