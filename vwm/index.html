@@ -352,15 +352,10 @@
 
     <h3 class="dom__sub reveal" id="real-dreams-h">Simulator trajectories, dreamed into the robot’s own camera view</h3>
     <p class="section__kicker reveal">
-      Pick a task on the left. Each task has four clips. The simulator rollout is the source
-      trajectory, replayed from the real camera's calibrated pose, so the viewpoint is the robot's
-      but the scene is the simulator's. The skeleton is rendered from that trajectory, the dream is
-      what the world model generates from the skeleton, and the last clip is a real recording of
-      the task. Only the dream is generated, and it carries a
+      Pick a task on the left. A simulator trajectory is rendered as a skeleton, and the world
+      model dreams it into the real camera view. Only the dream is generated, marked
       <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span>
-      mark in its bottom-right corner. Shuffle shows a different recorded episode. The skeleton, dream and real clips play
-      on one shared clock. The simulator rollout has a different length, so it plays on its own
-      and has a dotted edge.
+      in its corner. Shuffle loads another episode.
     </p>
 
     <ul class="rwd-key" aria-label="What the four cells are">
