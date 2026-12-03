@@ -177,7 +177,7 @@
     `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--${s.shape}" style="background:${s.color}"></span>${s.name}</span>`).join("");
   root.appendChild(legend);
 
-  const W = 900, H = 340, padL = 48, padR = 14, padT = 34, padB = 52, gap = 30;
+  const W = 900, H = 356, padL = 60, padR = 14, padT = 52, padB = 52, gap = 40;
   const pw = (W - padL - padR - gap * 2) / 3, ph = H - padT - padB;
   const y = v => padT + ph * (1 - v / 100);
   const scroller = document.createElement("div");
@@ -193,13 +193,13 @@
 
   TASKS.forEach((task, t) => {
     const x0 = padL + t * (pw + gap);
-    const xi = v => x0 + 10 + (pw - 20) * v / 150;
+    const xi = v => x0 + 34 + (pw - 46) * v / 150;
     const g = el("g", {}, svg);
     [0, 25, 50, 75, 100].forEach(v => {
       el("line", { x1: x0, x2: x0 + pw, y1: y(v), y2: y(v), class: "op-grid" }, g);
       if (t === 0) el("text", { x: x0 - 8, y: y(v) + 4, class: "op-tick", "text-anchor": "end" }, g).textContent = v;
     });
-    el("text", { x: x0 + pw / 2, y: padT - 14, class: "op-title", "text-anchor": "middle" }, g).textContent = task.name;
+    el("text", { x: x0 + pw / 2, y: padT - 30, class: "op-title", "text-anchor": "middle" }, g).textContent = task.name;
     XS.forEach(v => el("text", { x: xi(v), y: H - padB + 20, class: "op-tick", "text-anchor": "middle" }, g).textContent = v);
     el("text", { x: x0 + pw / 2, y: H - 8, class: "op-xlabel", "text-anchor": "middle" }, g).textContent = "# dream demos";
 
@@ -215,6 +215,15 @@
           ? el("circle", { cx, cy, r: 4.5, fill: s.color, class: "op-dot" }, g)
           : el("rect", { x: cx - 4.5, y: cy - 4.5, width: 9, height: 9, rx: 1.5, fill: s.color, class: "op-dot" }, g);
         marks.push({ k, m });
+        // always-on value label: target above its point, novel below (above if near 0)
+        const v0 = vals[k];
+        const above = s.key === "tgt" || v0 < 10;
+        // x=0 and x=10 sit close together: push the 0 label left and the 10 label right
+        let lx = cx, ly = above ? cy - 10 : cy + 19, anchor = "middle";
+        if (k === 0) { lx = cx - 9; ly = cy + 4; anchor = "end"; }
+        else if (k === 1) { lx = cx + 8; ly = above ? cy - 6 : cy + 14; anchor = "start"; }
+        el("text", { x: lx, y: ly, class: "sc-label", "text-anchor": anchor,
+          fill: s.color }, g).textContent = Math.round(v0);
       });
     });
 

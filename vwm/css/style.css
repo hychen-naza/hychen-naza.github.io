@@ -5560,3 +5560,4 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
 @media (max-width: 640px) {
   .op-scroll .op-svg { min-width: 640px; }
 }
+.sc-label { font: 700 12px var(--sans); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
