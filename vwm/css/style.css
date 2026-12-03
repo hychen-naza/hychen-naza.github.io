@@ -5586,10 +5586,16 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
 /* Hero video: always show the whole frame (no crop, no stretch) at any window
    size. It sits in the right part of the hero, scaled to fit, with the left
    edge faded so the text column stays readable. */
+/* The hero is as tall as its content (no full-screen min-height, which left
+   empty black bands), and the video box takes that height at 16:9, so the
+   video fills it top to bottom without cropping. */
+.hero { min-height: 0; }
 .hero__media {
   transform: none;
   left: auto; right: 0;
-  width: min(100%, max(58%, 100% - 560px));
+  width: auto; height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
 }
 .hero__media img,
 .hero__media video {
@@ -5597,6 +5603,6 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
   object-position: 100% 50%;
 }
 @media (max-width: 720px) {
-  .hero__media { left: 0; width: 100%; }
+  .hero__media { left: 0; width: 100%; height: 100%; aspect-ratio: auto; }
   .hero__media img, .hero__media video { object-position: 50% 30%; }
 }
