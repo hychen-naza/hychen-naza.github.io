@@ -137,9 +137,9 @@
       frame.appendChild(tag);
 
       const panes = [
-        { src: realSrc, eyebrow: "Ground truth", role: "simulator render", kind: "gt" },
-        { src: skeletonSrc, eyebrow: "Skeleton", role: "conditioning input", kind: "skel" },
         { src: src, eyebrow: "Dream", role: "generated", kind: "dream" },
+        { src: skeletonSrc, eyebrow: "Skeleton", role: "conditioning input", kind: "skel" },
+        { src: realSrc, eyebrow: "Ground truth", role: "simulator render", kind: "gt" },
       ].filter(x => x.src);
 
       const build = () => {
@@ -174,8 +174,8 @@
           : "One episode, the same actions, rendered three ways.";
         if (panes.length === 2) {
           foot.textContent = label
-            ? `${label}: the simulator's render beside the dream of the same actions.`
-            : "The simulator's render beside the dream of the same actions.";
+            ? `${label}: the dream beside the simulator's render of the same actions.`
+            : "The dream beside the simulator's render of the same actions.";
         }
         panel.appendChild(foot);
         // Appended to <body>, not to the tile. The marquee clips with
