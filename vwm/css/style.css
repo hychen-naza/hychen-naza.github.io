@@ -5561,3 +5561,11 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
   .op-scroll .op-svg { min-width: 640px; }
 }
 .sc-label { font: 700 12px var(--sans); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.op-legend__sw--hatch { background: repeating-linear-gradient(45deg, #9AA0A6 0 3px, #fff 3px 5px); }
+.op-legend__line { display: inline-block; width: 16px; height: 2px; background: #3a3a3a; flex: none; vertical-align: middle; margin-right: 6px; }
+.op-legend__item .op-legend__line { margin-right: 0; }
+.rt-group { outline: none; }
+.rt-bar, .rt-real, .rt-label { transition: opacity .15s; }
+.rt-group.is-dim .rt-bar, .rt-group.is-dim .rt-real, .rt-group.is-dim .rt-label { opacity: .3; }
+.rt-label { font: 700 12.5px var(--sans); fill: #D4760F; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+.rt-avg { font-weight: 700; fill: var(--ink); }

@@ -257,3 +257,148 @@
   el("text", { x: 14, y: padT + ph / 2, class: "op-ylabel", "text-anchor": "middle",
     transform: `rotate(-90 14 ${padT + ph / 2})` }, svg).textContent = "Success (%)";
 })();
+
+/* Interactive RoboTwin multi-teacher bar chart. Data from
+   figure_plot/multi_teacher/plot_dream_focus_v2.py (EXCLUDE="Place Object Scale"),
+   with Click Bell corrected to the paper figure (see below):
+   mean of the clean and randomized scenes, 50 episodes each, in percent.
+   Dream 0.5k is the 20k-step checkpoint over 100 episodes. */
+(function () {
+  "use strict";
+  const root = document.getElementById("rt-chart");
+  if (!root) return;
+
+  const m = p => (p[0] + p[1]);            // successes out of 50 per scene -> mean % = C + N
+  const ROWS = [
+    // name, capx, act, real1k, dream1k, dream2k, dream0.5k (%)
+    ["Container on Plate", [10, 8],  null,     [22, 24], [28, 20], [14, 28], 43],
+    // Click Bell: the paper figure (imgs/exp/fig_focus_pair_7task.pdf) has 1k = 88 and
+    // 0.5k = 92, which give the paper's 68.6% / 64.3% averages; the v2 script still has
+    // 1k = (28, 34) -> 62 and 0.5k = 99. The paper's values are used here.
+    ["Click Bell",         [50, 44], null,     [44, 44], [44, 44], [44, 50], 92],
+    ["Shake Bottle",       [37, 26], null,     [48, 46], [48, 38], [48, 42], 72],
+    ["Handover Mic",       [0, 3],   [49, 38], [42, 50], [48, 34], [48, 44], 59],
+    ["Grab Roller",        [0, 0],   [46, 29], [44, 38], [32, 38], [42, 32], 76],
+    ["Stack Bowls",        [1, 0],   [32, 20], [22, 32], [26, 28], [28, 30], 56],
+    ["Dump Bin",           [2, 1],   [23, 30], [32, 24], [30, 22], [24, 20], 52],
+  ];
+  const data = ROWS.map(([name, capx, act, r, a, b, h]) => {
+    const c = m(capx), ac = act ? m(act) : null;
+    const useAct = ac != null && ac > c;
+    return { name, teach: useAct ? ac : c, src: useAct ? "ACT" : "CaP-X",
+             real: m(r), d0: h, d1: m(a), d2: m(b) };
+  });
+  const mean = k => data.reduce((s, d) => s + d[k], 0) / data.length;
+  data.push({ name: "Average", teach: mean("teach"), src: "mix", real: mean("real"),
+              d0: mean("d0"), d1: mean("d1"), d2: mean("d2"), avg: true });
+
+  const C = { teach: "#9AA0A6", d0: "#F9DCB4", d1: "#F2B45C", d2: "#D4760F", real: "#3a3a3a" };
+  const fmt = v => (Math.abs(v - Math.round(v)) < 1e-9 ? v.toFixed(0) : v.toFixed(1)) + "%";
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const legend = document.createElement("div");
+  legend.className = "op-legend op-legend--static";
+  legend.innerHTML = [
+    `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--square" style="background:${C.teach}"></span>Teacher: CaP-X</span>`,
+    `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--square op-legend__sw--hatch"></span>Teacher: ACT</span>`,
+    `<span class="op-legend__item"><span class="op-legend__line"></span>Real 1k</span>`,
+    `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--square" style="background:${C.d0}"></span>Dream 0.5k</span>`,
+    `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--square" style="background:${C.d1}"></span>Dream 1k</span>`,
+    `<span class="op-legend__item"><span class="op-legend__sw op-legend__sw--square" style="background:${C.d2}"></span>Dream 2k (ours)</span>`,
+  ].join("");
+  root.appendChild(legend);
+
+  const W = 900, H = 330, padL = 46, padR = 8, padT = 26, padB = 50;
+  const n = data.length, slot = (W - padL - padR) / (n + 0.5);
+  const xc = i => padL + slot * (i + 0.5 + (i === n - 1 ? 0.5 : 0));
+  const ph = H - padT - padB, y = v => padT + ph * (1 - v / 100);
+  const bw = slot * 0.19, bg = 2;
+
+  const scroller = document.createElement("div");
+  scroller.className = "op-scroll";
+  root.appendChild(scroller);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "op-svg", role: "img",
+    "aria-label": "RoboTwin success per task: teacher, real 1k rollouts, and the student on 0.5k, 1k and 2k dreams" }, scroller);
+  const defs = el("defs", {}, svg);
+  const pat = el("pattern", { id: "rt-hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse",
+    patternTransform: "rotate(45)" }, defs);
+  el("rect", { width: 6, height: 6, fill: C.teach }, pat);
+  el("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: "#fff", "stroke-width": 2.2 }, pat);
+
+  [0, 20, 40, 60, 80, 100].forEach(v => {
+    el("line", { x1: padL, x2: W - padR, y1: y(v), y2: y(v), class: "op-grid" }, svg);
+    el("text", { x: padL - 8, y: y(v) + 4, class: "op-tick", "text-anchor": "end" }, svg).textContent = v;
+  });
+  el("text", { x: 12, y: padT + ph / 2, class: "op-ylabel", "text-anchor": "middle",
+    transform: `rotate(-90 12 ${padT + ph / 2})` }, svg).textContent = "Success (%)";
+  const sep = (xc(n - 2) + xc(n - 1)) / 2;
+  el("line", { x1: sep, x2: sep, y1: padT, y2: padT + ph, class: "sc-guide" }, svg);
+
+  const tip = document.createElement("div");
+  tip.className = "op-tip";
+  tip.hidden = true;
+  root.appendChild(tip);
+
+  const groups = [];
+  data.forEach((d, i) => {
+    const g = el("g", { class: "rt-group", tabindex: 0 }, svg);
+    const cx = xc(i);
+    const offs = [-1.5, -0.5, 0.5, 1.5].map(o => cx + o * (bw + bg) - bw / 2);
+    const bar = (x, v, fill) => el("rect", { x, y: y(v), width: bw, height: Math.max(0, y(0) - y(v)),
+      rx: 2, fill, class: "rt-bar" }, g);
+    if (d.src === "mix") {
+      bar(offs[0], d.teach, C.teach).setAttribute("width", bw / 2);
+      const r = bar(offs[0] + bw / 2, d.teach, "url(#rt-hatch)"); r.setAttribute("width", bw / 2);
+    } else {
+      bar(offs[0], d.teach, d.src === "ACT" ? "url(#rt-hatch)" : C.teach);
+    }
+    bar(offs[1], d.d0, C.d0);
+    bar(offs[2], d.d1, C.d1);
+    bar(offs[3], d.d2, C.d2);
+    el("line", { x1: cx - slot * 0.45, x2: cx + slot * 0.45, y1: y(d.real), y2: y(d.real),
+      stroke: C.real, "stroke-width": 2, class: "rt-real" }, g);
+    const ly = (d.real > d.d2 - 6 ? Math.min(y(d.d2), y(d.real) - 2) : y(d.d2)) - 6;
+    el("text", { x: offs[3] + bw / 2, y: ly, class: "rt-label", "text-anchor": "middle" }, g)
+      .textContent = fmt(d.d2).replace("%", "");
+    const lines = d.name === "Container on Plate" ? ["Container", "on Plate"] : d.name.split(" ");
+    lines.forEach((t, k) => el("text", { x: cx, y: H - padB + 18 + k * 15,
+      class: "op-tick" + (d.avg ? " rt-avg" : ""), "text-anchor": "middle" }, g).textContent = t);
+    el("rect", { x: cx - slot / 2, y: padT - 10, width: slot, height: ph + 10, class: "sc-band" }, g);
+    groups.push({ g, d });
+  });
+
+  function show(i, cx, cy) {
+    const d = data[i];
+    groups.forEach((o, k) => o.g.classList.toggle("is-dim", k !== i));
+    const row = (sw, name, v) => `<tr><th>${sw}${name}</th><td>${fmt(v)}</td></tr>`;
+    const sq = c => `<span class="op-legend__sw op-legend__sw--square" style="background:${c}"></span>`;
+    tip.innerHTML = `<div class="op-tip__h">${d.name}</div><table><tbody>
+      ${row(d.src === "ACT" ? `<span class="op-legend__sw op-legend__sw--square op-legend__sw--hatch"></span>` : sq(C.teach),
+            d.avg ? "Best teacher (avg)" : `Teacher (${d.src})`, d.teach)}
+      ${row(`<span class="op-legend__line"></span>`, "Real 1k", d.real)}
+      ${row(sq(C.d0), "Dream 0.5k", d.d0)}
+      ${row(sq(C.d1), "Dream 1k", d.d1)}
+      ${row(sq(C.d2), "Dream 2k (ours)", d.d2)}
+    </tbody></table>`;
+    tip.hidden = false;
+    const r = root.getBoundingClientRect();
+    let x = cx - r.left + 16, yy = cy - r.top + 12;
+    if (x + tip.offsetWidth > r.width) x = cx - r.left - tip.offsetWidth - 16;
+    if (yy + tip.offsetHeight > r.height) yy = r.height - tip.offsetHeight - 4;
+    tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(0, yy) + "px";
+  }
+  function clear() { groups.forEach(o => o.g.classList.remove("is-dim")); tip.hidden = true; }
+  groups.forEach((o, i) => {
+    o.g.addEventListener("pointerenter", e => show(i, e.clientX, e.clientY));
+    o.g.addEventListener("pointermove", e => show(i, e.clientX, e.clientY));
+    o.g.addEventListener("pointerleave", clear);
+    o.g.addEventListener("focus", () => { const b = o.g.getBoundingClientRect(); show(i, b.right, b.top + 40); });
+    o.g.addEventListener("blur", clear);
+  });
+})();

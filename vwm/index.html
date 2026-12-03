@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=20261202i"/>
-  <link rel="stylesheet" href="css/dreams.css?v=20261202i"/>
-  <link rel="stylesheet" href="css/sim.css?v=20261202i"/>
+  <link rel="stylesheet" href="css/style.css?v=20261202k"/>
+  <link rel="stylesheet" href="css/dreams.css?v=20261202k"/>
+  <link rel="stylesheet" href="css/sim.css?v=20261202k"/>
   <!-- Authors: ANONYMOUS. When the paper is de-anonymized, uncomment and fill in:
        <meta name="author" content="..."/>
   -->
@@ -545,13 +545,12 @@
          website_check/make_result_figs.py, so the site cannot drift from the
          paper: regenerate rather than editing the PNG. -->
     <figure class="resfig reveal">
-      <img src="assets/results/res_robotwin.png" width="1432" height="720" loading="lazy"
-           decoding="async"
-           alt="Per-task success rate on seven RoboTwin tasks. Grey bars are the stronger teacher per task, amber bars are the student trained on 0.5k, 1k and 2k dreams, and a black line marks the student trained on 1k real simulator rollouts. The student trained on 2k dreams reaches 70.6% on average, above the teachers."/>
+      <div id="rt-chart" class="op-chart"></div>
+      <noscript><img src="assets/results/res_robotwin.png" width="1432" height="720" alt="Per-task success on seven RoboTwin tasks."/></noscript>
       <figcaption>
-        Success (%) per task, clean and randomized scenes, 50 episodes each. Grey: stronger teacher
-        (hatched: ACT specialist). Amber: student on 0.5k/1k/2k dreams. Black line: student on 1k
-        simulator rollouts.
+        Success (%) per task, mean of clean and randomized scenes, 50 episodes each. Grey: stronger
+        teacher (hatched: ACT specialist). Amber: student on 0.5k/1k/2k dreams. Black line: student on
+        1k simulator rollouts. Hover a task for exact values.
       </figcaption>
     </figure>
   </div>
@@ -722,9 +721,9 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261202i"></script>
-<script src="js/dreams.js?v=20261202i"></script>
-<script src="js/sim.js?v=20261202i"></script>
-<script src="js/operators.js?v=20261202i"></script>
+<script src="js/main.js?v=20261202k"></script>
+<script src="js/dreams.js?v=20261202k"></script>
+<script src="js/sim.js?v=20261202k"></script>
+<script src="js/operators.js?v=20261202k"></script>
 </body>
 </html>
