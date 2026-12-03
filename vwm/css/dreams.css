@@ -383,3 +383,4 @@ button.rwd-frame:hover {
 /* the figure is already inside a group card, so it does not need a second frame */
 .resfig--inline { margin: 0; }
 .resfig--inline img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.picker[hidden] { display: none !important; }

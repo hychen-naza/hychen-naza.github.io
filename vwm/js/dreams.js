@@ -360,7 +360,12 @@
       panel.hint.textContent = n > 1
         ? `one click re-rolls the ${g.name} row, drawing from its ${n} ${noun}s`
         : `${g.name} has only one ${noun}, so there is nothing to re-roll`;
-      if (panel.shuffle) panel.shuffle.disabled = n < 2;
+      if (panel.shuffle) {
+        panel.shuffle.disabled = n < 2;
+        // one episode: nothing to shuffle, so hide the bar instead of greying it
+        const strip = panel.shuffle.closest(".picker");
+        if (strip) strip.hidden = n < 2;
+      }
       return;
     }
     const pool = panel.groups.reduce((n, x) => n + x.episodes.length, 0);

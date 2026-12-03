@@ -211,18 +211,6 @@
    "conditioning": "sim skeleton (held-out sim demo)",
    "episodes": [
     {
-     "id": "demo_107",
-     "dream": {
-      "src": "videos/realworld_dreams/ood_position_demo_107_dream.mp4"
-     },
-     "skeleton": {
-      "src": "videos/realworld_dreams/ood_position_demo_107_skeleton.mp4"
-     },
-     "anchor": {
-      "src": "videos/realworld_dreams/ood_position_demo_107_anchor.png"
-     }
-    },
-    {
      "id": "demo_112",
      "dream": {
       "src": "videos/realworld_dreams/ood_position_demo_112_dream.mp4"
@@ -232,18 +220,6 @@
      },
      "anchor": {
       "src": "videos/realworld_dreams/ood_position_demo_112_anchor.png"
-     }
-    },
-    {
-     "id": "demo_119",
-     "dream": {
-      "src": "videos/realworld_dreams/ood_position_demo_119_dream.mp4"
-     },
-     "skeleton": {
-      "src": "videos/realworld_dreams/ood_position_demo_119_skeleton.mp4"
-     },
-     "anchor": {
-      "src": "videos/realworld_dreams/ood_position_demo_119_anchor.png"
      }
     }
    ],
