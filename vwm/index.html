@@ -62,36 +62,33 @@
 
     <h1 class="hero__title">
       <span class="hero__name">Dream Rehearsal<span class="sr-only">:</span></span>
-      <span class="hero__sub">Video World Models Turn Arbitrary Source of Action<br class="hero__br"/>
-        into Robot Demonstrations</span>
+      <span class="hero__sub">Video World Models Turn Arbitrary<br class="hero__br"/>
+        Source of Action into Robot Demonstrations</span>
     </h1>
-
-    <p class="hero__summary">
-      We condition a video world model on rendered robot skeletons and use it to generate
-      demonstrations. Any source of motion can act inside it, a success filter throws away the
-      failed rollouts, and the rest train a student policy. On a real dexterous hand the student
-      reaches 83.3% from five real demonstrations per task. In simulation it beats the teachers
-      that produced its data and works in rooms the world model never saw.
-    </p>
 
     <details class="hero__abstract">
       <summary>Abstract</summary>
       <p>
-        Dexterous manipulation is bottlenecked by demonstrations: every new scene, object set or
-        embodiment means teleoperating the robot again. Action-conditioned video world models could
-        supply that data, but existing uses are narrow: a policy is improved by resampling
-        its own rollouts, the rollouts stay in the scene the model was fit to, and the platform is
-        almost always a parallel-jaw gripper. We present <strong>DreamRehearse</strong>, which
-        treats such a model as a demonstration generator and lifts all three restrictions.
-        Conditioning on rendered <em>robot skeletons</em> rather than raw actions makes the model
-        embodiment-invariant, and predicts future video more accurately than action-conditioned
-        baselines. Any source of motion can rehearse inside it: a coding agent, a learned
-        specialist, a generalist VLA or a trajectory validated in simulation. A success classifier
-        keeps only the rollouts that work. On RoboTwin, pooled dreams lift
-        <code>&pi;<sub>0.5</sub></code> from 1.9% to 70.6%; on a bimanual dexterous hand, dreams in
-        unseen rooms raise out-of-distribution success from 10.4% to 61.1%; on real hardware,
-        simulated trajectories dreamed into real observations reach 83.3% on three dexterous tasks from five
-        real demonstrations each.
+        Video world models are increasingly used for manipulation learning as demonstration
+        generators or simulators, yet they are typically driven by the policy being improved and
+        confined to the scene they were trained on. Lifting these restrictions would let a policy
+        practice in imagination with any source of behavior and in any scene, without further
+        physical interaction. To this end, we present <strong>DreamRehearse</strong>, which treats an
+        action-conditioned video world model as a demonstration generator, driven by arbitrary
+        behavior sources and dreaming in novel scenes. Its world model conditions on rendered
+        <em>robot skeletons</em> rather than raw actions, which makes it embodiment-invariant and
+        lets it predict future video with higher consistency than baselines. Inside this world
+        model, an arbitrary source of motion can rehearse, from a generalist teacher policy, a coding
+        agent, to a successful trajectory in simulation. Since not every rehearsal succeeds,
+        rejection sampling keeps only the successful rollouts, so the student policy trained on them
+        outperforms the teachers that produced its data.
+        <br/><br/>
+        On RoboTwin, dreams pooled from five teachers lift <code>&pi;<sub>0.5</sub></code> from 1.9%
+        to 70.6%, above the best teacher (63.1%) and within 97% of training on simulator rollouts.
+        On a bimanual dexterous hand, dreams in unseen rooms raise out-of-distribution (OOD) success
+        from 10.4% to 61.1%. On real hardware, simulated trajectories dreamed into real observations
+        reach 83.3% success on three dexterous tasks, and dreams with unseen object positions and
+        visual conditions let the policy generalize to both.
       </p>
     </details>
 
