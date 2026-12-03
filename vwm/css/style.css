@@ -5508,3 +5508,55 @@ button.rw-frame:hover {
 .gen-band__eyebrow { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.8rem; }
 /* Method heading: one line on desktop, wraps naturally on narrow screens. */
 #method .section__title { max-width: none; font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+
+/* ---- interactive result charts (js/operators.js) ---- */
+.op-chart { position: relative; }
+.op-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin: 0 0 4px; }
+.op-legend__item {
+  display: inline-flex; align-items: center; gap: 7px;
+  font: 500 0.82rem/1 var(--sans); color: var(--ink-soft);
+  background: none; border: 1px solid transparent; border-radius: 999px;
+  padding: 6px 10px; cursor: default;
+}
+button.op-legend__item { cursor: pointer; }
+button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(--rule-strong); background: var(--bg-panel); }
+.op-legend__sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.op-legend__sw--square { border-radius: 2px; }
+.op-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.op-grid { stroke: var(--rule); stroke-width: 1; }
+.op-tick { font: 12px var(--sans); fill: var(--muted); }
+.op-title { font: 600 15px var(--serif); fill: var(--ink); }
+.op-xlabel, .op-ylabel { font: 12.5px var(--sans); fill: var(--ink-soft); }
+.op-seg { stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: opacity .15s, stroke-width .15s; }
+.op-dot { stroke: #fff; stroke-width: 1.5; transition: opacity .15s; }
+.op-hit { stroke: transparent; stroke-width: 16; stroke-linecap: round; }
+.op-line { cursor: pointer; outline: none; }
+.op-chart.is-focus .op-line { opacity: .15; }
+.op-chart.is-focus .op-line.is-on { opacity: 1; }
+.op-line.is-on .op-seg { stroke-width: 4; }
+.op-line.is-on .op-dot { r: 6; }
+.sc-band { fill: transparent; cursor: crosshair; outline: none; }
+.sc-guide { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.op-dot.is-on { stroke-width: 2.5; }
+.op-tip {
+  position: absolute; z-index: 5; pointer-events: none;
+  background: #fff; border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: var(--shadow-md); padding: 9px 12px;
+  font: 0.8rem/1.4 var(--sans); color: var(--ink-soft); white-space: nowrap;
+}
+.op-tip__h { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.op-tip table { border-collapse: collapse; }
+.op-tip th, .op-tip td { padding: 2px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.op-tip th { text-align: left; font-weight: 500; color: var(--muted); padding-left: 0; }
+.op-tip th .op-legend__sw { margin-right: 6px; vertical-align: -1px; }
+.op-tip thead th { font-size: 0.72rem; text-align: right; }
+.op-tip td { color: var(--ink); }
+.op-tip__d { color: var(--muted) !important; }
+.dom__sub.dom__sub--wide { max-width: none; }
+
+/* Let headings and short paragraphs use the full column so short ones stay on one line. */
+.section__title, .dom .section__title, .dom__sub, .section__kicker, .gallery__note, .resfig figcaption { max-width: none; }
+.op-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+  .op-scroll .op-svg { min-width: 640px; }
+}

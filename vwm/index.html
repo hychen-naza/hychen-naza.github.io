@@ -9,9 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=20261202e"/>
-  <link rel="stylesheet" href="css/dreams.css?v=20261202e"/>
-  <link rel="stylesheet" href="css/sim.css?v=20261202e"/>
+  <link rel="stylesheet" href="css/style.css?v=20261202h"/>
+  <link rel="stylesheet" href="css/dreams.css?v=20261202h"/>
+  <link rel="stylesheet" href="css/sim.css?v=20261202h"/>
   <!-- Authors: ANONYMOUS. When the paper is de-anonymized, uncomment and fill in:
        <meta name="author" content="..."/>
   -->
@@ -516,7 +516,7 @@
     </nav>
 
     <h3 class="dom__sub reveal" id="robotwin-generalize">The model dreams in scene randomizations that were not in its training data</h3>
-    <p class="section__kicker reveal">Top: simulator recordings the world model was trained on. Bottom: videos the world model generated. Every generated clip on this page has a <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span> mark in its bottom-right corner.</p>
+    <p class="section__kicker reveal">Top: simulator recordings the world model was trained on.<br/>Bottom: videos the world model generated. Every generated clip on this page has a <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span> mark in its bottom-right corner.</p>
     <div id="rt-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
@@ -577,12 +577,12 @@
     </nav>
 
     <h3 class="dom__sub reveal" id="egobench-generalize">Dreams staged in rooms the model never trained in</h3>
-    <p class="section__kicker reveal">Top: simulator recordings from the one room the world model trained in. Bottom: videos it generated in rooms with tables and backgrounds it never saw.</p>
+    <p class="section__kicker reveal">Top: simulator recordings from the one room the world model trained in.<br/>Bottom: videos it generated in rooms with tables and backgrounds it never saw.</p>
     <div id="eb-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
 
-    <h3 class="dom__sub reveal" id="egobench-results">Out-of-distribution success rises from 10.4% to 61.1%</h3>
+    <h3 class="dom__sub dom__sub--wide reveal" id="egobench-results">Out-of-distribution success rises from 10.4% to 61.1%</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c3-title">
         <div class="result__badge">Sim</div>
@@ -650,31 +650,25 @@
       </table>
     </div>
 
-    <div class="resfig-pair">
-      <figure class="resfig reveal">
-        <img src="assets/results/res_scaling.png" width="1800" height="662" loading="lazy"
-             decoding="async"
-             alt="Success rate against the number of dream demonstrations, for three EgoBench tasks. The novel-room curve rises steeply and saturates around 100 dreams per task; the target-room curve peaks early and then drifts down."/>
-        <figcaption>
-          Adding dreams from novel rooms. Out of distribution the curve rises and saturates around
-          100 dreams per task. In the target room it peaks early and then drifts down: the real
-          demonstrations already cover that room, so past a point the dreams only dilute them.
-          Bands are &plusmn;1 std over evaluation scene sets, 50 episodes each.
-        </figcaption>
-      </figure>
+    <figure class="resfig reveal">
+      <div id="sc-chart" class="op-chart"></div>
+      <noscript><img src="assets/results/res_scaling.png" width="1800" height="662" alt="Success rate against the number of dream demonstrations for three EgoBench tasks."/></noscript>
+      <figcaption>
+        Success vs. number of dreams from novel rooms. Novel-room success rises and saturates
+        around 100 dreams per task; target-room success peaks early, since real demos already
+        cover that room. Hover a point to see the numbers.
+      </figcaption>
+    </figure>
 
-      <figure class="resfig reveal">
-        <img src="assets/results/res_operators.png" width="640" height="249" loading="lazy"
-             decoding="async"
-             alt="For three EgoBench tasks, lines from target-room to novel-room success for eight ways of using the world model. Filter BC, ours, has the flattest fall; DAgger, PPO, GRPO, residual RL and two augmentations all fall further."/>
-        <figcaption>
-          Which way of using the world model holds up in new rooms. Each line runs from target-room
-          to novel-room success for one method. Filtered behavior cloning on dreams drops the least.
-          Policy-improvement methods run inside the model (DAgger, PPO, GRPO, residual RL) and plain
-          data augmentation all drop more.
-        </figcaption>
-      </figure>
-    </div>
+    <figure class="resfig reveal">
+      <div id="op-chart" class="op-chart"></div>
+      <noscript><img src="assets/results/res_operators.png" width="1279" height="496" alt="Target-room to novel-room success for six methods on three EgoBench tasks."/></noscript>
+      <figcaption>
+        Target-room (Tgt) to novel-room (Nov) success per method. Filter BC on dreams (ours) drops
+        the least; DAgger and RL in the world model (Res., PPO, GRPO) drop more. Hover a line or
+        a legend entry to see the numbers.
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -728,8 +722,9 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20261202e"></script>
-<script src="js/dreams.js?v=20261202e"></script>
-<script src="js/sim.js?v=20261202e"></script>
+<script src="js/main.js?v=20261202h"></script>
+<script src="js/dreams.js?v=20261202h"></script>
+<script src="js/sim.js?v=20261202h"></script>
+<script src="js/operators.js?v=20261202h"></script>
 </body>
 </html>
