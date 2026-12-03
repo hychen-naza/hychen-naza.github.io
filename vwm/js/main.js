@@ -1037,7 +1037,9 @@
     const ctrls = document.createElement("div");
     ctrls.className = "rw-row__ctrls";
     ctrls.append(toggle, restart);
-    hdr.appendChild(ctrls);
+    // Play/pause and restart are shown only to reduced-motion users, whose rows
+    // start paused and need a way to play; everyone else gets autoplay.
+    if (RW_REDUCED) hdr.appendChild(ctrls);
     art.appendChild(hdr);
 
     // ---- the clips: ours before base in both modes, so the reader always finds

@@ -539,7 +539,9 @@
     const ctrls = document.createElement("div");
     ctrls.className = "rwd-row__ctrls";
     ctrls.append(toggle, restart);
-    hdr.appendChild(ctrls);
+    // Play/pause and restart are shown only to reduced-motion users, whose rows
+    // start paused and need a way to play; everyone else gets autoplay.
+    if (DR_REDUCED) hdr.appendChild(ctrls);
     art.appendChild(hdr);
 
     // ---- sim | skeleton over dream | real, always in that order so the eye
