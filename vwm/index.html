@@ -191,9 +191,9 @@
         <a href="#real-results-h">
           <span class="score__ix">REAL-WORLD DEXTEROUS HAND</span>
           <span class="score__big">16.7 <span class="score__to">&rarr;</span> 83.3<span class="score__pct">%</span></span>
-          <span class="score__unit">3 tasks, 60 real trials</span>
-          <span class="score__what">Five real demonstrations per task plus dreams. With the real
-            demonstrations alone the policy succeeds in 10 of 60 trials.</span>
+          <span class="score__unit">3 tasks, real only &rarr; real + dream demos</span>
+          <span class="score__what">Adding dreamed demonstrations to five real ones per task lifts
+            success fivefold, from 16.7% with the real demonstrations alone to 83.3%.</span>
         </a>
       </li>
       <li class="score" style="--score-accent:#f08200">
@@ -209,8 +209,9 @@
         <a href="#egobench-results">
           <span class="score__ix">BIMANUAL DEXTEROUS HANDS, SIM</span>
           <span class="score__big">10.4 <span class="score__to">&rarr;</span> 61.1<span class="score__pct">%</span></span>
-          <span class="score__unit">EgoBench, rooms never seen in training</span>
-          <span class="score__what">Success in three rooms the world model never saw.</span>
+          <span class="score__unit">EgoBench, 3 unseen rooms</span>
+          <span class="score__what">The world model generalizes to rooms it never saw in training,
+            and the demonstrations it dreams there carry the policy into those rooms too.</span>
         </a>
       </li>
     </ol>
