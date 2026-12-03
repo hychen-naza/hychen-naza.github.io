@@ -144,9 +144,7 @@
 
       const build = () => {
         panel = document.createElement("div");
-        // Three panes: the dream large on the left, ground truth over skeleton
-        // on the right (see .tilex--split).
-        panel.className = panes.length === 3 ? "tilex tilex--split" : "tilex";
+        panel.className = "tilex";
         panel.style.setProperty("--tilex-cols", String(panes.length));
         for (const pane of panes) {
           const cell = document.createElement("figure");
