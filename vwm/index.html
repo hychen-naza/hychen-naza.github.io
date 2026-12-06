@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Dream Rehearse: Video World Models Turn Arbitrary Source of Action into Robot Demonstrations</title>
+  <title>DreamRehearse: Video World Models Turn Arbitrary Sources of Action into Robot Demonstrations</title>
   <meta name="description" content="DreamRehearse: a skeleton-conditioned video world model turns any teacher, any trajectory, and any scene into robot training demonstrations."/>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -66,7 +66,7 @@
     <h1 class="hero__title">
       <span class="hero__name">Dream Rehearse<span class="sr-only">:</span></span>
       <span class="hero__sub">Video World Models Turn Arbitrary<br class="hero__br"/>
-        Source of Action into Robot Demonstrations</span>
+        Sources of Action into Robot Demonstrations</span>
     </h1>
 
     <details class="hero__abstract">
@@ -245,7 +245,7 @@
     <div class="method-grid">
       <div class="method-steps">
         <article class="step reveal" id="step-a" data-step="a">
-          <img class="step__fig" src="assets/pipeline_a.png" alt="" loading="lazy" decoding="async"/>
+          <img class="step__fig" src="assets/pipeline_a.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">a</span>Skeleton-conditioned world model</h3>
           <p class="step__claim">One world model, every embodiment.</p>
           <p>
@@ -259,7 +259,7 @@
         </article>
 
         <article class="step reveal" id="step-b" data-step="b">
-          <img class="step__fig" src="assets/pipeline_b.png" alt="" loading="lazy" decoding="async"/>
+          <img class="step__fig" src="assets/pipeline_b.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">b</span>Rehearse actions in the dream</h3>
           <p class="step__claim">Any source of actions can be the teacher.</p>
           <p>
@@ -273,7 +273,7 @@
         </article>
 
         <article class="step reveal" id="step-c" data-step="c">
-          <img class="step__fig" src="assets/pipeline_c.png" alt="" loading="lazy" decoding="async"/>
+          <img class="step__fig" src="assets/pipeline_c.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">c</span>Filter, then distill</h3>
           <p class="step__claim">Keep only the dreams that worked.</p>
           <p>
@@ -304,13 +304,13 @@
              <img> whose src is swapped: swapping the src shows a blank frame
              while the new file decodes, every time you scroll past a boundary. -->
         <figure class="fw-stage">
-          <img class="fw-panel" src="assets/pipeline_a.png" data-step="a"
+          <img class="fw-panel" src="assets/pipeline_a.png?v=20261205" data-step="a"
                alt="Stage a of the pipeline: an action vector is rendered as a robot skeleton, and skeleton-and-video pairs from three embodiments train the video world model."
                decoding="async"/>
-          <img class="fw-panel" src="assets/pipeline_b.png" data-step="b"
+          <img class="fw-panel" src="assets/pipeline_b.png?v=20261205" data-step="b"
                alt="Stage b of the pipeline: a control agent, a VLA or a simulated trajectory supplies an action skeleton, and the world model dreams the next chunk autoregressively from an initial RGB observation, in rooms it never saw."
                decoding="async"/>
-          <img class="fw-panel" src="assets/pipeline_c.png" data-step="c"
+          <img class="fw-panel" src="assets/pipeline_c.png?v=20261205" data-step="c"
                alt="Stage c of the pipeline: the Robometer filter keeps only the dreams that succeeded, those are pooled with the real data to train the student policy, and the student is deployed."
                decoding="async"/>
           <figcaption class="fw-stage__cap">
@@ -726,7 +726,7 @@
     <div class="code">
       <button class="code__copy" type="button" data-copy="#bib" aria-label="Copy BibTeX">Copy</button>
 <pre id="bib">@inproceedings{dreamrehearse2026,
-  title     = {Dream Rehearse: Video World Models Turn Arbitrary Source of Action
+  title     = {DreamRehearse: Video World Models Turn Arbitrary Sources of Action
                into Robot Demonstrations},
   author    = {Chen, Hongyi and Wang, Liquan and Cheng, Shuo and Yan, Qiyang and
                Ichnowski, Jeffrey and Erickson, Zackory and Bharadhwaj, Homanga and
