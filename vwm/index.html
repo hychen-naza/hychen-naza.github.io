@@ -9,13 +9,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=20261203a"/>
+  <link rel="stylesheet" href="css/style.css?v=20261205a"/>
   <link rel="stylesheet" href="css/dreams.css?v=20261203a"/>
   <link rel="stylesheet" href="css/sim.css?v=20261203a"/>
   <!-- Authors: ANONYMOUS. When the paper is de-anonymized, uncomment and fill in:
        <meta name="author" content="..."/>
   -->
   <meta name="author" content="Hongyi Chen, Liquan Wang, Shuo Cheng, Qiyang Yan, Jeffrey Ichnowski, Zackory Erickson, Homanga Bharadhwaj, Nur Muhammad Mahi Shafiullah"/>
+  <script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
 
@@ -49,6 +51,7 @@
       <a href="#method">Method</a>
       <a href="#realrobot">Real-world dex hand results</a>
       <a href="#robotwin">Sim results</a>
+      <a href="#theory">Theory</a>
       <a href="#bibtex">BibTeX</a>
     </div>
   </nav>
@@ -132,6 +135,11 @@
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Simulation results
       </a>
+      <a class="glass glass--btn" href="#theory">
+        <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-6 3 4 5-8"/></svg>
+        Proofs
+      </a>
       <a class="glass glass--btn" href="#bibtex">
         <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5h5v6H7.5c0 2.4.9 3.9 3 4.5M13 5h5v6h-3.5c0 2.4.9 3.9 3 4.5"/></svg>
@@ -169,6 +177,7 @@
       <a href="#method">Method</a>
       <a href="#realrobot">Real-world dex hand results</a>
       <a href="#robotwin">Sim results</a>
+      <a href="#theory">Theory</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
   </div>
@@ -678,6 +687,38 @@
      public page of 401s is worse than no page. Restore instructions are at the
      top of that file.
      ===================================================== -->
+<!-- ===================================================== theory / proofs
+     Built from sec/99-appendix.tex of the paper (standalone PDF in
+     assets/dreamrehearse_proofs.pdf). The main-text bound points here.
+     ===================================================== -->
+<section class="section section--alt" id="theory">
+  <div class="container container--narrow">
+    <h2 class="section__title reveal">Theory: when does the student beat its teacher?</h2>
+    <p class="theory__lede">
+      The paper's main text states a transfer bound; the full derivations and proofs are here.
+      Let $g$ be the student's lead over the teacher in dream pass rate, measured inside the
+      world model with the Robometer verifier. If each policy's dream pass rate is within $e$
+      of its true task success $J_P(\pi)$, then
+    </p>
+    <div class="theory__eq">$$J_P(\widehat{\pi}_{\mathrm{stu}}) - J_P(\pi_{\mathrm{tea}}) \;\geq\; g - 2e,$$</div>
+    <p class="theory__lede">so the trained student surpasses the teacher in the real environment whenever its dream lead $g$ exceeds $2e$.</p>
+    <div class="theory__grid">
+      <div class="theory__card"><h3>Transfer bound</h3>
+        <p>Model-side gains transfer to the target environment up to the world-model and verifier errors of both policies (Proposition&nbsp;1), with a closed-loop bound on the world-model error.</p></div>
+      <div class="theory__card"><h3>Why filtering helps</h3>
+        <p>Keeping only dreams the verifier accepts yields an ideal filtered policy that does at least as well as the teacher in the model, with the gain given by a performance-difference argument.</p></div>
+      <div class="theory__card"><h3>Finite data</h3>
+        <p>Finite training and finite evaluation enter as explicit learning-gap and sampling terms, giving a certificate that can be checked from evaluation rollouts.</p></div>
+    </div>
+    <div class="theory__actions">
+      <a class="theory__btn" href="assets/dreamrehearse_proofs.pdf" target="_blank" rel="noopener">Read the full proofs (PDF)</a>
+    </div>
+    <object class="theory__pdf" data="assets/dreamrehearse_proofs.pdf#view=FitH&navpanes=0" type="application/pdf" aria-label="Proofs PDF">
+      <p>Your browser cannot show the PDF inline. <a href="assets/dreamrehearse_proofs.pdf">Download it</a>.</p>
+    </object>
+  </div>
+</section>
+
 <!-- ===================================================== bibtex -->
 <section class="section" id="bibtex">
   <div class="container container--narrow">

@@ -5606,3 +5606,18 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
   .hero__media { left: 0; width: 100%; height: 100%; aspect-ratio: auto; }
   .hero__media img, .hero__media video { object-position: 50% 30%; }
 }
+
+/* ---------------------------------------------------------------- theory / proofs */
+#theory .theory__lede { font-size: 1.05rem; line-height: 1.65; margin: 0 0 1rem; }
+#theory .theory__eq { font-size: 1.15rem; margin: 1.2rem 0; overflow-x: auto; text-align: center; }
+#theory .theory__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+#theory .theory__card { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 1rem 1.1rem; }
+#theory .theory__card h3 { font-size: 1rem; margin: 0 0 .4rem; color: #2a78d6; }
+#theory .theory__card p { font-size: .95rem; line-height: 1.55; margin: 0; }
+#theory .theory__actions { text-align: center; margin: 1.2rem 0; }
+#theory .theory__btn { display: inline-block; padding: .6rem 1.2rem; border-radius: 999px; background: #2a78d6; color: #fff; font-weight: 600; text-decoration: none; }
+#theory .theory__btn:hover { background: #1f63b5; }
+#theory .theory__pdf { width: 100%; height: 80vh; border: 1px solid rgba(0,0,0,.1); border-radius: 12px; }
+#theory mjx-container:not([display="true"]) { display: inline-block !important; margin: 0 .1em; }
+#theory mjx-container svg { display: inline !important; vertical-align: baseline; }
+#theory mjx-container[display="true"] svg { display: inline-block !important; }
