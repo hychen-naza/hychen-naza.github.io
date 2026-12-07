@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css?v=20261205a"/>
+  <link rel="stylesheet" href="css/style.css?v=20261206a"/>
   <link rel="stylesheet" href="css/dreams.css?v=20261203a"/>
   <link rel="stylesheet" href="css/sim.css?v=20261203a"/>
   <!-- Authors: ANONYMOUS. When the paper is de-anonymized, uncomment and fill in:
@@ -49,8 +49,9 @@
     </a>
     <div class="hero__navlinks">
       <a href="#method">Method</a>
-      <a href="#realrobot">Real-world dex hand results</a>
-      <a href="#robotwin">Sim results</a>
+      <a href="#realrobot">Real robot</a>
+      <a href="#robotwin">RoboTwin</a>
+      <a href="#egobench">EgoBench</a>
       <a href="#theory">Theory</a>
       <a href="#bibtex">BibTeX</a>
     </div>
@@ -175,8 +176,9 @@
     </a>
     <nav aria-label="Sections">
       <a href="#method">Method</a>
-      <a href="#realrobot">Real-world dex hand results</a>
-      <a href="#robotwin">Sim results</a>
+      <a href="#realrobot">Real robot</a>
+      <a href="#robotwin">RoboTwin</a>
+      <a href="#egobench">EgoBench</a>
       <a href="#theory">Theory</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
@@ -194,33 +196,30 @@
      ===================================================================== -->
 <section class="scoreboard" id="glance" aria-labelledby="score-h">
   <div class="container">
-    <h2 class="scoreboard__eyebrow" id="score-h">Main results</h2>
+    <h2 class="scoreboard__eyebrow" id="score-h">Highlights</h2>
     <ol class="scoreboard__row">
       <li class="score" style="--score-accent:#2fa85a">
         <a href="#real-results-h">
-          <span class="score__ix">REAL-WORLD DEXTEROUS HAND</span>
+          <span class="score__ix">Real robot, dexterous hand</span>
           <span class="score__big">13.3 <span class="score__to">&rarr;</span> 83.3<span class="score__pct">%</span></span>
-          <span class="score__unit">3 tasks, real only &rarr; real + dream demos</span>
-          <span class="score__what">Adding dreamed demonstrations to five real ones per task lifts
-            success more than sixfold, from 13.3% with the real demonstrations alone to 83.3%.</span>
+          <span class="score__unit">3 tasks, 20 trials each</span>
+          <span class="score__what">ACT with 5 real demos per task, without and with 40 dreamed demos.</span>
         </a>
       </li>
       <li class="score" style="--score-accent:#f08200">
         <a href="#robotwin-results">
-          <span class="score__ix">BIMANUAL GRIPPER, SIM</span>
+          <span class="score__ix">RoboTwin, bimanual gripper</span>
           <span class="score__big">1.9 <span class="score__to">&rarr;</span> 70.6<span class="score__pct">%</span></span>
-          <span class="score__unit">RoboTwin, 7 tasks</span>
-          <span class="score__what">Dreams pooled from five teachers beat the best single
-            teacher (63.1%).</span>
+          <span class="score__unit">7 tasks, simulation</span>
+          <span class="score__what">&pi;<sub>0.5</sub> trained on dreams from five teachers. Best teacher: 63.1%.</span>
         </a>
       </li>
       <li class="score" style="--score-accent:#2a78d6">
         <a href="#egobench-results">
-          <span class="score__ix">BIMANUAL DEXTEROUS HANDS, SIM</span>
+          <span class="score__ix">EgoBench, dexterous hands</span>
           <span class="score__big">10.4 <span class="score__to">&rarr;</span> 61.1<span class="score__pct">%</span></span>
-          <span class="score__unit">EgoBench, 3 unseen rooms</span>
-          <span class="score__what">The world model generalizes to rooms it never saw in training,
-            and the demonstrations it dreams there carry the policy into those rooms too.</span>
+          <span class="score__unit">5 tasks, 3 unseen rooms</span>
+          <span class="score__what">Success in rooms absent from the training data, without and with dreams set there.</span>
         </a>
       </li>
     </ol>
@@ -230,7 +229,9 @@
 <!-- ===================================================== method -->
 <section class="section" id="method">
   <div class="container">
-    <h2 class="section__title reveal">Three steps turn a world model into a demonstration generator</h2>
+    <p class="eyebrow reveal">Method</p>
+    <h2 class="section__title reveal">How DreamRehearse works</h2>
+    <p class="section__lede reveal">Actions become skeletons, any action source acts inside the world model, and only the successful dreams are used to train the student.</p>
 
     <!-- =================================================================
          One panel at a time, at full column width.
@@ -247,7 +248,7 @@
         <article class="step reveal" id="step-a" data-step="a">
           <img class="step__fig" src="assets/pipeline_a.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">a</span>Skeleton-conditioned world model</h3>
-          <p class="step__claim">One world model, every embodiment.</p>
+          <p class="step__claim">One skeleton format for every robot.</p>
           <p>
             Action vectors differ between robots: the same coordinate can mean a different joint on each
             platform. A rendered skeleton works for every robot, and it sits at the same image coordinates as the
@@ -261,7 +262,7 @@
         <article class="step reveal" id="step-b" data-step="b">
           <img class="step__fig" src="assets/pipeline_b.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">b</span>Rehearse actions in the dream</h3>
-          <p class="step__claim">Any source of actions can be the teacher.</p>
+          <p class="step__claim">The teacher can be any action source.</p>
           <p>
             Prior work resamples the student policy inside the model, which only helps once the policy succeeds
             often enough for some rollouts to be kept. We separate the actor from the student. A coding agent, a
@@ -275,7 +276,7 @@
         <article class="step reveal" id="step-c" data-step="c">
           <img class="step__fig" src="assets/pipeline_c.png?v=20261205" alt="" loading="lazy" decoding="async"/>
           <h3><span class="fw-mark" aria-hidden="true">c</span>Filter, then distill</h3>
-          <p class="step__claim">Keep only the dreams that worked.</p>
+          <p class="step__claim">Robometer keeps the successful dreams.</p>
           <p>
             A dream can go wrong in two ways: the actions may fail, or the world model may render the outcome
             wrong. A scorer sees both as an unfinished task. We score every rollout with Robometer and keep it
@@ -342,9 +343,9 @@
      surface variables rather than restyling each card. -->
 <section class="section dom dom--dark" id="realrobot" style="--dom-accent:#4ade80">
   <div class="container">
-    <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>Real-world dexterous manipulation &middot; Tianji 7-DoF arm with a 22-DoF Sharpa hand
-    </h2>
+    <p class="eyebrow reveal">Real-world evaluation</p>
+    <h2 class="section__title reveal">Real Robot: Dexterous Hand</h2>
+    <p class="section__lede reveal">Tianji 7-DoF arm with a 22-DoF Sharpa hand. Three tasks: strike peg, pour and use tongs.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -359,7 +360,7 @@
       </ol>
     </nav>
 
-    <h3 class="dom__sub reveal" id="real-dreams-h">Simulator trajectories, dreamed into the robot’s own camera view</h3>
+    <h3 class="dom__sub reveal" id="real-dreams-h">Dreams from simulated trajectories</h3>
     <p class="section__kicker reveal">
       Pick a task on the left. A simulator trajectory is rendered as a skeleton, and the world
       model dreams it into the real camera view. Only the dream is generated, marked
@@ -395,11 +396,9 @@
     </div>
 
 
-    <h3 class="dom__sub reveal" id="real-exec-h">The real-only policy fails tasks the dream-trained one completes</h3>
+    <h3 class="dom__sub reveal" id="real-exec-h">Real-robot rollouts</h3>
     <p class="section__kicker reveal">
-      Both policies are ACT. <strong>Base</strong> trains on 5 real demonstrations per task and
-      succeeds 13.3% of the time. <strong>Ours</strong> trains on the same 5 real plus 40 dreamed
-      demonstrations and succeeds 83.3% of the time. Click a clip to enlarge it.
+      Both policies are ACT. <strong>Base</strong> uses 5 real demonstrations per task (13.3% success). <strong>Ours</strong> adds 40 dreamed demonstrations per task (83.3%). Click a clip to enlarge it.
     </p>
 
     <div id="real-exec" class="rw-rows">
@@ -410,7 +409,7 @@
       Each badge is the outcome of that single rollout.
     </p>
 
-    <h3 class="dom__sub reveal" id="real-ood-h">Out-of-distribution: vision and object position</h3>
+    <h3 class="dom__sub reveal" id="real-ood-h">Out-of-distribution scenes</h3>
     <p class="section__kicker reveal">
       <strong>Vision OOD:</strong> a white cloth and kitchen objects replace the dark lab table.
       <strong>Object position OOD:</strong> the block is placed far outside the demonstrated range.
@@ -452,7 +451,7 @@
       </div>
     </div>
 
-    <h3 class="dom__sub reveal" id="real-results-h">16/20, 17/20 and 17/20, from five real demonstrations</h3>
+    <h3 class="dom__sub reveal" id="real-results-h">Results</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c4-title">
         <div class="result__badge">Real</div>
@@ -461,9 +460,9 @@
           <span class="result__unit">3 tasks, 20 trials each</span>
         </div>
         <div class="result__body">
-          <h3 id="c4-title">Dreams carry simulated trajectories onto real hardware.</h3>
+          <h3 id="c4-title">Real-robot success</h3>
           <p>
-            Both policies are ACT with five real demonstrations per task; ours adds dreamed ones.
+            Both policies are ACT with 5 real demonstrations per task; ours also uses 40 dreamed ones.
             Real only: 0/20 Strike Peg, 3/20 Pour, 5/20 Use Tongs. Real + dream:
             <strong>16/20, 17/20 and 17/20</strong>. DP3 transferred from simulation gets 16/20, 2/20 and 0/20.
           </p>
@@ -508,10 +507,9 @@
 <!-- ===================================================== robotwin -->
 <section class="section dom" id="robotwin" style="--dom-accent:#f08200">
   <div class="container">
-    <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>Bimanual gripper manipulation &middot; RoboTwin, ALOHA-AgileX with two parallel-jaw grippers (simulation)
-    </h2>
-    <p class="section__kicker reveal">Simulated bimanual tasks in clean and randomized scenes.</p>
+    <p class="eyebrow reveal">Simulation</p>
+    <h2 class="section__title reveal">RoboTwin: Bimanual Gripper</h2>
+    <p class="section__lede reveal">ALOHA-AgileX with two parallel-jaw grippers. Seven tasks in clean and randomized scenes.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -524,13 +522,13 @@
       </ol>
     </nav>
 
-    <h3 class="dom__sub reveal" id="robotwin-generalize">The model dreams in scene randomizations that were not in its training data</h3>
+    <h3 class="dom__sub reveal" id="robotwin-generalize">Dreams in randomized scenes</h3>
     <p class="section__kicker reveal">Top: simulator recordings the world model was trained on.<br/>Bottom: videos the world model generated. Every generated clip on this page has a <span class="genmark genmark--inline" aria-hidden="true"><i></i><i></i><i></i><b>Generated</b></span> mark in its bottom-right corner.</p>
     <div id="rt-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
 
-    <h3 class="dom__sub reveal" id="robotwin-results">Pooled dreams beat the best single teacher, 70.6% to 63.1%</h3>
+    <h3 class="dom__sub reveal" id="robotwin-results">Results</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c2-title">
         <div class="result__badge">Sim</div>
@@ -539,12 +537,9 @@
           <span class="result__unit">RoboTwin, 7 tasks</span>
         </div>
         <div class="result__body">
-          <h3 id="c2-title">Dreams distill a pool of teachers into one student.</h3>
+          <h3 id="c2-title">Student trained on pooled dreams</h3>
           <p>
-            Dreams pooled from five teachers (a CaP-X coding agent and four ACT specialists) lift
-            <code>&pi;<sub>0.5</sub></code> from <strong>1.9% to 70.6%</strong>, above the best teacher
-            (63.1%) and close to training on simulator rollouts (73.1%). 0.5k, 1k and 2k dreams give
-            64.3%, 68.6% and 70.6%.
+            <code>&pi;<sub>0.5</sub></code> trained on dreams from five teachers (a CaP-X coding agent and four ACT specialists) reaches <strong>70.6%</strong>, up from 1.9%. The best teacher reaches 63.1%, and training on 1k simulator rollouts reaches 73.1%. With 0.5k, 1k and 2k dreams the student reaches 64.3%, 68.6% and 70.6%.
           </p>
         </div>
       </li>
@@ -568,10 +563,9 @@
 <!-- ===================================================== egobench -->
 <section class="section section--alt dom" id="egobench" style="--dom-accent:#2a78d6">
   <div class="container">
-    <h2 class="section__title reveal">
-      <span class="dom__dot" aria-hidden="true"></span>Bimanual dexterous manipulation &middot; EgoBench, Unitree H1 with two Inspire hands (Isaac Sim)
-    </h2>
-    <p class="section__kicker reveal">Five tasks with two dexterous hands on a humanoid.</p>
+    <p class="eyebrow reveal">Simulation</p>
+    <h2 class="section__title reveal">EgoBench: Bimanual Dexterous Hands</h2>
+    <p class="section__lede reveal">Unitree H1 with two Inspire hands in Isaac Sim. Five tasks, one training room and three unseen rooms.</p>
 
     <!-- The section's own contents, as a rail. Every domain asks the same
          questions in the same order, so this doubles as a reminder of that
@@ -584,13 +578,13 @@
       </ol>
     </nav>
 
-    <h3 class="dom__sub reveal" id="egobench-generalize">Dreams staged in rooms the model never trained in</h3>
+    <h3 class="dom__sub reveal" id="egobench-generalize">Dreams in unseen rooms</h3>
     <p class="section__kicker reveal">Top: simulator recordings from the one room the world model trained in.<br/>Bottom: videos it generated in rooms with tables and backgrounds it never saw.</p>
     <div id="eb-generalize">
       <p class="gallery__loading">Loading&hellip;</p>
     </div>
 
-    <h3 class="dom__sub dom__sub--wide reveal" id="egobench-results">Out-of-distribution success rises from 10.4% to 61.1%</h3>
+    <h3 class="dom__sub dom__sub--wide reveal" id="egobench-results">Results</h3>
     <ol class="results">
       <li class="result reveal" aria-labelledby="c3-title">
         <div class="result__badge">Sim</div>
@@ -599,11 +593,9 @@
           <span class="result__unit">out-of-distribution rooms</span>
         </div>
         <div class="result__body">
-          <h3 id="c3-title">Dreams generalize beyond the recorded scene.</h3>
+          <h3 id="c3-title">Success in unseen rooms</h3>
           <p>
-            Real only, the student nearly fails in unseen rooms (under 1% on three of five tasks).
-            Adding dreams set in those rooms raises OOD success to <strong>61.1%</strong>, above the
-            teacher (49.5%). In-distribution success also rises, from 64.1% to 83.5%.
+            Trained on real data only, the student reaches 10.4% in unseen rooms (under 1% on three of five tasks). With dreams set in those rooms it reaches <strong>61.1%</strong>; the teacher reaches 49.5%. Success in the training room goes from 64.1% to 83.5%.
           </p>
         </div>
       </li>
@@ -693,9 +685,10 @@
      ===================================================== -->
 <section class="section section--alt" id="theory">
   <div class="container container--narrow">
-    <h2 class="section__title reveal">Theory: when does the student beat its teacher?</h2>
+    <p class="eyebrow reveal">Theory</p>
+    <h2 class="section__title reveal">When does the student beat its teacher?</h2>
     <p class="theory__lede">
-      The paper's main text states a transfer bound; the full derivations and proofs are here.
+      The paper states a transfer bound; the derivations and proofs are below.
       Let $g$ be the student's lead over the teacher in dream pass rate, measured inside the
       world model with the Robometer verifier. If each policy's dream pass rate is within $e$
       of its true task success $J_P(\pi)$, then
@@ -722,6 +715,7 @@
 <!-- ===================================================== bibtex -->
 <section class="section" id="bibtex">
   <div class="container container--narrow">
+    <p class="eyebrow reveal">Cite</p>
     <h2 class="section__title reveal">Citation</h2>
     <div class="code">
       <button class="code__copy" type="button" data-copy="#bib" aria-label="Copy BibTeX">Copy</button>
@@ -761,6 +755,43 @@
     <div class="lightbox__legend" id="lb-legend"></div>
   </div>
 </div>
+
+
+<!-- Floating section map (wide screens only). js below marks the section in view. -->
+<nav class="pmap" id="pmap" aria-label="Project map">
+  <p class="pmap__title">DreamRehearse</p>
+  <p class="pmap__grp">Start</p>
+  <a href="#glance"><span>00</span>Highlights</a>
+  <a href="#method"><span>01</span>Method</a>
+  <p class="pmap__grp">Real robot</p>
+  <a href="#real-dreams-h"><span>02</span>Dreams</a>
+  <a href="#real-exec-h"><span>03</span>Rollouts</a>
+  <a href="#real-ood-h"><span>04</span>Out of distribution</a>
+  <a href="#real-results-h"><span>05</span>Results</a>
+  <p class="pmap__grp">Simulation</p>
+  <a href="#robotwin"><span>06</span>RoboTwin</a>
+  <a href="#egobench"><span>07</span>EgoBench</a>
+  <p class="pmap__grp">More</p>
+  <a href="#theory"><span>08</span>Theory</a>
+  <a href="#bibtex"><span>09</span>Citation</a>
+</nav>
+<script>
+(function () {
+  const map = document.getElementById('pmap'); if (!map) return;
+  const links = [...map.querySelectorAll('a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const hero = document.querySelector('header');
+  function update() {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let cur = 0;
+    targets.forEach((t, i) => { if (t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('is-on', i === cur));
+    const past = hero ? hero.getBoundingClientRect().bottom < 80 : true;
+    map.classList.toggle('is-shown', past);
+  }
+  window.addEventListener('scroll', update, { passive: true }); window.addEventListener('resize', update); update();
+})();
+</script>
 
 <script src="js/main.js?v=20261203a"></script>
 <script src="js/dreams.js?v=20261203a"></script>

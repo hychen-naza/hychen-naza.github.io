@@ -5621,3 +5621,105 @@ button.op-legend__item:hover, button.op-legend__item.is-on { border-color: var(-
 #theory mjx-container:not([display="true"]) { display: inline-block !important; margin: 0 .1em; }
 #theory mjx-container svg { display: inline !important; vertical-align: baseline; }
 #theory mjx-container[display="true"] svg { display: inline-block !important; }
+
+/* ================================================================ 2026-12-06 restyle
+   Centered hero and section headers (eyebrow + title + one-line lede), and a
+   floating section map on wide screens. Appended last so it wins over the
+   rules above without touching them. */
+.hero__shade {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(10,10,12,.55) 0%, rgba(10,10,12,.78) 70%),
+    linear-gradient(0deg, #0b0b0d 0, rgba(11,11,13,.6) 10%, transparent 30%) !important;
+}
+.hero__content { text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hero__tagline { justify-content: center; }
+.hero__title { max-width: none; margin-inline: auto; }
+.hero__name { font-size: clamp(2.6rem, 6.2vw, 5rem); }
+.hero__sub { max-width: 30ch; margin-inline: auto; }
+@media (min-width: 900px) { .hero__sub { max-width: 34ch; } .hero__br { display: none; } }
+.hero__abstract { margin-inline: auto; }
+.hero__abstract p { text-align: left; }
+.hero__authors { margin-inline: auto; }
+.hero__actions { justify-content: center; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dom-accent, var(--accent));
+  text-align: center;
+  margin: 0 0 10px;
+}
+.eyebrow + .section__title,
+.dom .eyebrow + .section__title {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 30ch;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+.section__lede {
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+  max-width: 68ch;
+  margin: 0 auto 36px;
+}
+.dom--dark .section__lede { color: rgba(255,255,255,.66); }
+#method .section__title { max-width: 30ch; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.scoreboard__eyebrow { text-align: center; color: var(--accent); letter-spacing: 0.14em; }
+.score__ix { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+#theory .section__title { text-align: center; }
+#bibtex .section__title { text-align: center; }
+
+/* floating project map */
+.pmap {
+  position: fixed;
+  left: 18px;
+  top: 50%;
+  transform: translate(-12px, -50%);
+  z-index: 40;
+  width: 170px;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(0,0,0,.08);
+  box-shadow: 0 6px 24px rgba(0,0,0,.08);
+  font-family: var(--sans);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  display: none;
+}
+@media (min-width: 1560px) { .pmap { display: block; } }
+.pmap.is-shown { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+.pmap__title { margin: 0 0 6px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; color: #111; }
+.pmap__grp {
+  margin: 8px 0 2px;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #9a9890;
+}
+.pmap a {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 3px 6px;
+  border-radius: 7px;
+  font-size: .76rem;
+  color: #55534e;
+  text-decoration: none;
+}
+.pmap a span { font-size: .62rem; color: #b0aea7; font-variant-numeric: tabular-nums; }
+.pmap a:hover { background: rgba(0,0,0,.04); color: #111; }
+.pmap a.is-on { background: rgba(240,130,0,.12); color: #b45f00; font-weight: 600; }
+.pmap a.is-on span { color: #b45f00; }
+.eyebrow + .section__title, .dom .eyebrow + .section__title { max-width: 40ch; }
+.pmap { background: #fff; }
