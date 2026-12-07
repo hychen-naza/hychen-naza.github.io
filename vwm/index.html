@@ -199,10 +199,10 @@
       <li class="score" style="--score-accent:#2fa85a">
         <a href="#real-results-h">
           <span class="score__ix">REAL-WORLD DEXTEROUS HAND</span>
-          <span class="score__big">16.7 <span class="score__to">&rarr;</span> 83.3<span class="score__pct">%</span></span>
+          <span class="score__big">13.3 <span class="score__to">&rarr;</span> 83.3<span class="score__pct">%</span></span>
           <span class="score__unit">3 tasks, real only &rarr; real + dream demos</span>
           <span class="score__what">Adding dreamed demonstrations to five real ones per task lifts
-            success fivefold, from 16.7% with the real demonstrations alone to 83.3%.</span>
+            success more than sixfold, from 13.3% with the real demonstrations alone to 83.3%.</span>
         </a>
       </li>
       <li class="score" style="--score-accent:#f08200">
@@ -398,7 +398,7 @@
     <h3 class="dom__sub reveal" id="real-exec-h">The real-only policy fails tasks the dream-trained one completes</h3>
     <p class="section__kicker reveal">
       Both policies are ACT. <strong>Base</strong> trains on 5 real demonstrations per task and
-      succeeds 16.7% of the time. <strong>Ours</strong> trains on the same 5 real plus 40 dreamed
+      succeeds 13.3% of the time. <strong>Ours</strong> trains on the same 5 real plus 40 dreamed
       demonstrations and succeeds 83.3% of the time. Click a clip to enlarge it.
     </p>
 
@@ -464,7 +464,7 @@
           <h3 id="c4-title">Dreams carry simulated trajectories onto real hardware.</h3>
           <p>
             Both policies are ACT with five real demonstrations per task; ours adds dreamed ones.
-            Real only: 0/20 Strike Peg, 3/20 Pour, 7/20 Use Tongs. Real + dream:
+            Real only: 0/20 Strike Peg, 3/20 Pour, 5/20 Use Tongs. Real + dream:
             <strong>16/20, 17/20 and 17/20</strong>. DP3 transferred from simulation gets 16/20, 2/20 and 0/20.
           </p>
         </div>
@@ -493,7 +493,7 @@
             <td>2/20 <span class="restable__paren">(64% sim)</span></td>
             <td>0/20 <span class="restable__paren">(56% sim)</span></td></tr>
           <tr><th scope="row">Student, real only</th>
-            <td>0/20</td><td>3/20</td><td>7/20</td></tr>
+            <td>0/20</td><td>3/20</td><td>5/20</td></tr>
           <tr class="is-ours"><th scope="row">Student, real + dream</th>
             <td><strong>16/20</strong></td><td><strong>17/20</strong></td><td><strong>17/20</strong></td></tr>
         </tbody>
