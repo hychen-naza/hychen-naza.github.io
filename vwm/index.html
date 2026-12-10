@@ -80,10 +80,10 @@
         physical interaction. To this end, we present <strong>DreamRehearse</strong>, which treats an
         action-conditioned video world model as a demonstration generator, driven by arbitrary
         behavior sources and dreaming in novel scenes. Its world model conditions on rendered
-        <em>robot skeletons</em> rather than raw actions, which makes it embodiment-invariant and
-        lets it predict future video with higher consistency than baselines. Inside this world
-        model, an arbitrary source of motion can rehearse, from a generalist teacher policy, a coding
-        agent, to a successful trajectory in simulation. Since not every rehearsal succeeds,
+        <em>robot skeletons</em> rather than raw actions, which provides an embodiment-agnostic action
+        representation and lets it predict future video with higher consistency than baselines.
+        Inside this world model, an arbitrary source of motion, such as a generalist teacher policy
+        or a coding agent, can rehearse a task to generate trajectories of observations and actions. Since not every rehearsal succeeds,
         rejection sampling keeps only the successful rollouts, so the student policy trained on them
         outperforms the teachers that produced its data.
         <br/><br/>
