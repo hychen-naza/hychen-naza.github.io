@@ -67,17 +67,17 @@
    "conditioning": "real skeleton",
    "episodes": [
     {
-     "id": "demo_25",
+     "id": "demo_11",
      "real": {
-      "src": "videos/realworld_dreams/tongs_demo_25_real.mp4"
+      "src": "videos/realworld_dreams/tongs_demo_11_real.mp4"
      },
      "skeleton": {
-      "src": "videos/realworld_dreams/tongs_demo_25_skeleton.mp4"
+      "src": "videos/realworld_dreams/tongs_demo_11_skeleton.mp4"
      },
      "dream": {
-      "src": "videos/realworld_dreams/tongs_demo_25_dream.mp4"
+      "src": "videos/realworld_dreams/tongs_demo_11_dream.mp4"
      },
-     "frames": 581,
+     "frames": 575,
      "fps": 20
     }
    ],
